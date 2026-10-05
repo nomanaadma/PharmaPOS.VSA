@@ -2,33 +2,35 @@ using ErrorOr;
 using MediatR;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Suppliers.Common;
-using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.SupplierAggregate;
+using PharmaPOS.Application.Persistence;
+using PharmaPOS.Application.Features.Purchases.Common;
 
 namespace PharmaPOS.Application.Features.Suppliers.DeleteSupplier;
 
 public class DeleteSupplierCommandHandler(
-	ISupplierRepository supplierRepo,
-	IPurchaseRepository purchaseRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<DeleteSupplierCommandHandler> logger) : IRequestHandler<DeleteSupplierCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteSupplierCommand command, CancellationToken ct)
 	{
-		var supplier = await supplierRepo.GetByIdAsync(command.Id, ct);
+		var supplier = await context.Suppliers.FindAsync([command.Id], ct);
 		if (supplier == null)
 			return CommonErrors<Supplier>.NotFound(command.Id);
 
-		var hasPurchases = await purchaseRepo.HasPurchasesBySupplierAsync(command.Id, ct);
+		var hasPurchases = await context.Purchases.HasPurchasesBySupplierAsync(command.Id, ct);
 		if (hasPurchases)
 			return SupplierApplicationErrors.CannotDeleteWithPurchases;
 
-		supplierRepo.Remove(supplier);
-		await unitOfWork.SaveChangesAsync(ct);
+		context.Suppliers.Remove(supplier);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Supplier {SupplierId} deleted", command.Id);
 		return Result.Deleted;
 	}
 }
+
+
+
 

@@ -1,14 +1,16 @@
 using MediatR;
-using PharmaPOS.Application.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Features.Categories.Common;
+using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
 
 namespace PharmaPOS.Application.Features.Categories.ListCategoriesLookup;
 
 public class ListCategoriesLookupQueryHandler(
-	ICategoryRepository categoryRepo) : IRequestHandler<ListCategoriesLookupQuery, IEnumerable<LookupItem>>
+	ApplicationDbContext context) : IRequestHandler<ListCategoriesLookupQuery, IEnumerable<LookupItem>>
 {
 	public async Task<IEnumerable<LookupItem>> Handle(ListCategoriesLookupQuery query, CancellationToken ct)
 	{
-		return await categoryRepo.GetLookupListAsync(ct);
+		return await context.Categories.GetLookupListAsync(ct);
 	}
 }

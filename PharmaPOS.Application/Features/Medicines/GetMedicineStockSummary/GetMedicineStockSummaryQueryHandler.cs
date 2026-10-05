@@ -4,24 +4,29 @@ using PharmaPOS.Application.Extensions;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
+using PharmaPOS.Application.Features.Medicines.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Features.Medicines.GetMedicineStockSummary;
 
 public class GetMedicineStockSummaryQueryHandler(
-	IBatchRepository batchRepo,
-	IMedicineRepository medicineRepo) : IRequestHandler<GetMedicineStockSummaryQuery, (IEnumerable<BatchResponse> liveBatches, IEnumerable<BatchResponse> badBatches)>
+	ApplicationDbContext context) : IRequestHandler<GetMedicineStockSummaryQuery, (IEnumerable<BatchResponse> liveBatches, IEnumerable<BatchResponse> badBatches)>
 {
 	public async Task<(IEnumerable<BatchResponse> liveBatches, IEnumerable<BatchResponse> badBatches)> Handle(GetMedicineStockSummaryQuery query, CancellationToken ct)
 	{
 		var today = DateTime.UtcNow.Date;
 		var currentMonthStr = new DateTime(today.Year, today.Month, 1).ExpiryFormat();
 
-		var batchesQuery = await batchRepo.GetActiveBatchesAsync(query.MedicineId, ct);
+		var batchesQuery = await context.Batches.GetActiveBatchesAsync(query.MedicineId, ct);
 		
 		var batchesResponse = batchesQuery.Adapt<List<BatchResponse>>();
 		
 		// Fetch medicine names for display
 		var medicineIds = batchesResponse.Select(b => b.MedicineId).Distinct().ToList();
-		var medicineNames = await medicineRepo.GetMedicineNamesByIdsAsync(medicineIds, ct);
+		var medicineNames = await context.Medicines.GetMedicineNamesByIdsAsync(medicineIds, ct);
 		
 		batchesResponse = batchesResponse
 			.Select(br => br with { Name = medicineNames.GetValueOrDefault(br.MedicineId, "") })
@@ -37,3 +42,6 @@ public class GetMedicineStockSummaryQueryHandler(
 		return (liveBatches, badBatches);
 	}
 }
+
+
+

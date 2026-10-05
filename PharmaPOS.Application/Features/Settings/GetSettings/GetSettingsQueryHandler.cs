@@ -4,15 +4,18 @@ using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.SettingAggregate;
 
+using PharmaPOS.Application.Features.Settings.Common;
+using PharmaPOS.Application.Persistence;
+
 namespace PharmaPOS.Application.Features.Settings.GetSettings;
 
 public class GetSettingsQueryHandler(
-	ISettingRepository settingRepo,
+	ApplicationDbContext context,
 	IFilePathProvider pathProvider) : IRequestHandler<GetSettingsQuery, SettingResponse>
 {
 	public async Task<SettingResponse> Handle(GetSettingsQuery query, CancellationToken ct)
 	{
-		var settings = await settingRepo.GetSettingsAsync(ct);
+		var settings = await context.Settings.GetSettingsAsync(ct);
 	
 		// 1. If records are not found, create a new Setting and Address object with default values
 		if (settings == null)

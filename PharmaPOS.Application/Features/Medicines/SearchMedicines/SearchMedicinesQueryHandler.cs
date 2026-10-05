@@ -1,13 +1,17 @@
 using MediatR;
 using PharmaPOS.Application.Interfaces;
 
+using PharmaPOS.Application.Features.Medicines.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Features.Medicines.SearchMedicines;
 
 public class SearchMedicinesQueryHandler(
-	IMedicineRepository medicineRepo) : IRequestHandler<SearchMedicinesQuery, object>
+	ApplicationDbContext context) : IRequestHandler<SearchMedicinesQuery, object>
 {
 	public async Task<object> Handle(SearchMedicinesQuery query, CancellationToken ct)
 	{
-		return await medicineRepo.SearchMedicinesAsync(query.Term, 10, ct);
+		return await context.Medicines.SearchMedicinesAsync(query.Term, 10, ct);
 	}
 }
+

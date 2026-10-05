@@ -5,24 +5,28 @@ using PharmaPOS.Application.Features.Stock.Common;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Shared.Enums;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Stock.DeleteStock;
 
 public class DeleteStockCommandHandler(
-	IBatchRepository batchRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<DeleteStockCommandHandler> logger) : IRequestHandler<DeleteStockCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteStockCommand command, CancellationToken ct)
 	{
-		var batch = await batchRepo.GetByIdAsync(command.Id, ct);
+		var batch = await context.Batches.FindAsync([command.Id], ct);
 
 		if (batch == null)
 			return StockApplicationErrors.NotFound;
 		
 		batch.UpdateStatus(Status.InActive);
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.SaveChangesAsync(ct);
 		
 		logger.LogInformation("Stock {BatchId} marked as InActive", command.Id);
 		return Result.Deleted;
 	}
 }
+
+

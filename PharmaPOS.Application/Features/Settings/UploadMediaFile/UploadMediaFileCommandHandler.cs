@@ -4,12 +4,12 @@ using PharmaPOS.Application.Helpers;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.MediaAggregate;
+using PharmaPOS.Application.Persistence;
 
 namespace PharmaPOS.Application.Features.Settings.UploadMediaFile;
 
 public class UploadMediaFileCommandHandler(
-	IMediaRepository mediaRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	IFilePathProvider pathProvider) : IRequestHandler<UploadMediaFileCommand, ErrorOr<MediaUploadResponse>>
 {
 	public async Task<ErrorOr<MediaUploadResponse>> Handle(UploadMediaFileCommand command, CancellationToken ct)
@@ -29,11 +29,13 @@ public class UploadMediaFileCommandHandler(
 			return mediaResult.Errors;
 
 		var media = mediaResult.Value;
-		await mediaRepo.AddAsync(media, ct);
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.Media.AddAsync(media, ct);
+		await context.SaveChangesAsync(ct);
 
 		var (width, height) = ImageHelper.GetImageDimensions(filePath);
 
 		return new MediaUploadResponse(media.Id, media.Filename, width, height);
 	}
 }
+
+

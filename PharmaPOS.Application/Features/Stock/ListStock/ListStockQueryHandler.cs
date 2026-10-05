@@ -2,22 +2,26 @@ using MediatR;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Stock.ListStock;
 
+using PharmaPOS.Application.Features.Medicines.Common;
+using PharmaPOS.Application.Features.Billings.Common;
+
 public class ListStockQueryHandler(
-	IBatchRepository batchRepo,
-	IBillRepository billRepo,
-	IMedicineRepository medicineRepo) : IRequestHandler<ListStockQuery, List<BatchResponse>>
+	ApplicationDbContext context) : IRequestHandler<ListStockQuery, List<BatchResponse>>
 {
 	public async Task<List<BatchResponse>> Handle(ListStockQuery query, CancellationToken ct)
 	{
-		var batches = await batchRepo.GetActiveBatchesAsync(query.Type, ct);
+		var batches = await context.Batches.GetActiveBatchesAsync(query.Type, ct);
 		var batchIds = batches.Select(b => b.Id).ToList();
 		
 		var medicineIds = batches.Select(b => b.MedicineId).Distinct().ToList();
-		var medicineNames = await medicineRepo.GetMedicineNamesByIdsAsync(medicineIds, ct);
+		var medicineNames = await context.Medicines.GetMedicineNamesByIdsAsync(medicineIds, ct);
 		
-		var billItems = await billRepo.GetBillItemsForBatchesAsync(batchIds, ct);	
+		var billItems = await context.BillItems.GetBillItemsForBatchesAsync(batchIds, ct);	
 		
 		return batches.Select(b =>
 		{
@@ -66,3 +70,5 @@ public class ListStockQueryHandler(
 		}).ToList();
 	}
 }
+
+

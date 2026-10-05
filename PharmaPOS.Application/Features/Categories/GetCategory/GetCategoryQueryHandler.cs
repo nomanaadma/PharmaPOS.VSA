@@ -1,7 +1,7 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using PharmaPOS.Application.Interfaces;
+using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.CategoryAggregate;
 using PharmaPOS.Domain.Common.Errors;
@@ -9,11 +9,11 @@ using PharmaPOS.Domain.Common.Errors;
 namespace PharmaPOS.Application.Features.Categories.GetCategory;
 
 public class GetCategoryQueryHandler(
-	ICategoryRepository categoryRepo) : IRequestHandler<GetCategoryQuery, ErrorOr<CategoryResponse>>
+	ApplicationDbContext context) : IRequestHandler<GetCategoryQuery, ErrorOr<CategoryResponse>>
 {
 	public async Task<ErrorOr<CategoryResponse>> Handle(GetCategoryQuery query, CancellationToken ct)
 	{
-		var category = await categoryRepo.GetByIdAsync(query.Id, ct);
+		var category = await context.Categories.FindAsync([query.Id], ct);
 		if (category == null)
 			return CommonErrors<Category>.NotFound(query.Id);
 
@@ -21,4 +21,3 @@ public class GetCategoryQueryHandler(
 		return categoryResponse;
 	}
 }
-

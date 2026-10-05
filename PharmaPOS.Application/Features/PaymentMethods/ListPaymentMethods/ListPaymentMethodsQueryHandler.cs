@@ -1,16 +1,17 @@
 using Mapster;
 using MediatR;
-using PharmaPOS.Application.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
 
 namespace PharmaPOS.Application.Features.PaymentMethods.ListPaymentMethods;
 
 public class ListPaymentMethodsQueryHandler(
-	IPaymentMethodRepository paymentMethodRepo) : IRequestHandler<ListPaymentMethodsQuery, List<PaymentMethodResponse>>
+	ApplicationDbContext context) : IRequestHandler<ListPaymentMethodsQuery, List<PaymentMethodResponse>>
 {
 	public async Task<List<PaymentMethodResponse>> Handle(ListPaymentMethodsQuery query, CancellationToken ct)
 	{
-		var methods = await paymentMethodRepo.GetAllAsync(ct);
+		var methods = await context.PaymentMethods.ToListAsync(ct);
 		var methodsResponse = methods.Adapt<List<PaymentMethodResponse>>();
 		return methodsResponse;
 	}

@@ -7,12 +7,13 @@ using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Application.Services;
 using PharmaPOS.Domain.BillingAggregate;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Billings.CreateBill;
 
 public class CreateBillCommandHandler(
-	IBillRepository billRepo,
-	IBatchRepository batchRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	CustomerService customerService,
 	ILogger<CreateBillCommandHandler> logger) : IRequestHandler<CreateBillCommand, ErrorOr<int>>
 {
@@ -49,7 +50,7 @@ public class CreateBillCommandHandler(
 
 		// Pre-fetch all needed batches in a single query (fixes N+1)
 		var batchIds = request.Items.Select(i => i.Batch).Distinct().ToList();
-		var batches = await batchRepo.GetBatchByIdsAsync(batchIds, ct);
+		var batches = await context.Batches.GetBatchByIdsAsync(batchIds, ct);
 
 		foreach (var item in request.Items)
 		{
@@ -76,10 +77,13 @@ public class CreateBillCommandHandler(
 				return soldResult.Errors;
 		}
 
-		await billRepo.AddAsync(bill, ct);
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.Bills.AddAsync(bill, ct);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Bill {BillId} created with {ItemCount} items", bill.Id, request.Items.Count);
 		return bill.Id;
 	}
 }
+
+
+

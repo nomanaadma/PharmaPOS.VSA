@@ -1,33 +1,34 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using PharmaPOS.Application.Interfaces;
+using PharmaPOS.Application.Features.PaymentMethods.Common;
+using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
+using PharmaPOS.Application.Features.Batches.Common;
+using PharmaPOS.Application.Features.Billings.Common;
+using PharmaPOS.Application.Features.Medicines.Common;
 
 namespace PharmaPOS.Application.Features.Billings.GetBill;
 
 public class GetBillQueryHandler(
-	IBillRepository billRepo,
-	IBatchRepository batchRepo,
-	IMedicineRepository medicineRepo,
-	IPaymentMethodRepository paymentMethodRepo) : IRequestHandler<GetBillQuery, ErrorOr<BillResponse>>
+	ApplicationDbContext context) : IRequestHandler<GetBillQuery, ErrorOr<BillResponse>>
 {
 	public async Task<ErrorOr<BillResponse>> Handle(GetBillQuery query, CancellationToken ct)
 	{
-		var bill = await billRepo.GetBillWithItemsAsync(query.Id, ct);
+		var bill = await context.Bills.GetBillWithItemsAsync(query.Id, ct);
 		
 		if (bill == null)
 			return CommonErrors<Bill>.NotFound(query.Id);
 		
 		var batchIds = bill.Items.Select(i => i.BatchId).Distinct().ToList();
-		var batchesById = await batchRepo.GetBatchByIdsAsync(batchIds, ct); 
+		var batchesById = await context.Batches.GetBatchByIdsAsync(batchIds, ct); 
 
 		var medicineIds = bill.Items.Select(b => b.MedicineId).Distinct().ToList();
-		var medicineNames = await medicineRepo.GetMedicineNamesByIdsAsync(medicineIds, ct);
+		var medicineNames = await context.Medicines.GetMedicineNamesByIdsAsync(medicineIds, ct);
 
-		var paymentMethodName = await paymentMethodRepo.GetMethodNameByIdAsync(bill.MethodId, ct);
+		var paymentMethodName = await context.PaymentMethods.GetMethodNameByIdAsync(bill.MethodId, ct);
 		
 		var billResponse = bill.Adapt<BillResponse>();
 		
@@ -46,4 +47,6 @@ public class GetBillQueryHandler(
 		return billResponse;
 	}
 }
+
+
 

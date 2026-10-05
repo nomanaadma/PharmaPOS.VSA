@@ -6,18 +6,18 @@ using PharmaPOS.Application.Features.Suppliers.Common;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.SupplierAggregate;
 
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Suppliers.CreateSupplier;
 
 public class CreateSupplierCommandHandler(
-	ISupplierRepository supplierRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<CreateSupplierCommandHandler> logger) : IRequestHandler<CreateSupplierCommand, ErrorOr<Created>>
 {
 	public async Task<ErrorOr<Created>> Handle(CreateSupplierCommand command, CancellationToken ct)
 	{
 		var request = command.Request;
 
-		if (await supplierRepo.ExistsByEmailAsync(request.Email, null, ct))
+		if (await context.Suppliers.ExistsByEmailAsync(request.Email, null, ct))
 			return SupplierApplicationErrors.EmailNotUnique;
 
 		var supplierFields = request.Adapt<SupplierFields>();
@@ -27,10 +27,12 @@ public class CreateSupplierCommandHandler(
 			return supplierResult.Errors;
 
 		var supplier = supplierResult.Value;
-		await supplierRepo.AddAsync(supplier, ct);
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.Suppliers.AddAsync(supplier, ct);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Supplier {SupplierId} '{Name}' created", supplier.Id, supplier.Name);
 		return Result.Created;
 	}
 }
+
+

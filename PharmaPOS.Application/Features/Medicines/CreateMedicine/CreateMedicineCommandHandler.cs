@@ -5,11 +5,13 @@ using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.MedicineAggregate;
 
+using PharmaPOS.Application.Features.Medicines.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Features.Medicines.CreateMedicine;
 
 public class CreateMedicineCommandHandler(
-	IMedicineRepository medicineRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<CreateMedicineCommandHandler> logger) : IRequestHandler<CreateMedicineCommand, ErrorOr<Created>>
 {
 	public async Task<ErrorOr<Created>> Handle(CreateMedicineCommand command, CancellationToken ct)
@@ -21,10 +23,11 @@ public class CreateMedicineCommandHandler(
 			return medicineResult.Errors;
 
 		var medicine = medicineResult.Value;
-		await medicineRepo.AddAsync(medicine, ct);
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.Medicines.AddAsync(medicine, ct);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Medicine {MedicineId} '{Name}' created", medicine.Id, medicine.Name);
 		return Result.Created;
 	}
 }
+

@@ -8,12 +8,13 @@ using PharmaPOS.Application.Services;
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Billings.UpdateBill;
 
 public class UpdateBillCommandHandler(
-	IBillRepository billRepo,
-	IBatchRepository batchRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	CustomerService customerService,
 	ILogger<UpdateBillCommandHandler> logger) : IRequestHandler<UpdateBillCommand, ErrorOr<Updated>>
 {
@@ -21,7 +22,7 @@ public class UpdateBillCommandHandler(
 	{
 		var request = command.Request;
 		
-		var bill = await billRepo.GetBillWithItemsAsync(command.Id, ct);
+		var bill = await context.Bills.GetBillWithItemsAsync(command.Id, ct);
 
 		if (bill == null)
 			return CommonErrors<Bill>.NotFound(command.Id);
@@ -61,7 +62,7 @@ public class UpdateBillCommandHandler(
 		var newBatchIds = request.Items.Select(i => i.Batch).ToList();
 		var allBatchIds = oldBatchIds.Union(newBatchIds).Distinct().ToList();
 
-		var batches = await batchRepo.GetBatchByIdsAsync(allBatchIds, ct);
+		var batches = await context.Batches.GetBatchByIdsAsync(allBatchIds, ct);
 
 		// Revert sold quantities for old items
 		foreach (var oldItem in bill.Items)
@@ -104,10 +105,13 @@ public class UpdateBillCommandHandler(
 				return soldResult.Errors;
 		}
 
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Bill {BillId} updated with {ItemCount} items", bill.Id, request.Items.Count);
 		return Result.Updated;
 	}
 }
+
+
+
 

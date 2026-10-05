@@ -4,16 +4,18 @@ using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Stock.Common;
 using PharmaPOS.Application.Interfaces;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Stock.UpdateStock;
 
 public class UpdateStockCommandHandler(
-	IBatchRepository batchRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<UpdateStockCommandHandler> logger) : IRequestHandler<UpdateStockCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateStockCommand command, CancellationToken ct)
 	{
-		var batch = await batchRepo.GetBatchAsync(command.MedicineId, command.Id, ct);
+		var batch = await context.Batches.GetBatchAsync(command.MedicineId, command.Id, ct);
 		
 		if (batch == null)
 			return StockApplicationErrors.NotFound;
@@ -25,9 +27,11 @@ public class UpdateStockCommandHandler(
 		if (soldResult.IsError)
 			return soldResult.Errors;
 		
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.SaveChangesAsync(ct);
 		
 		logger.LogInformation("Stock {BatchId} for Medicine {MedicineId} updated to available: {Available}", command.Id, command.MedicineId, command.Available);
 		return Result.Updated;
 	}
 }
+
+

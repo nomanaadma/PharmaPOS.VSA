@@ -4,17 +4,18 @@ using PharmaPOS.Application.Features.Customers.Common;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Application.Services;
 
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Customers.CreateCustomer;
 
 public class CreateCustomerCommandHandler(
-	ICustomerRepository customerRepo,
+	ApplicationDbContext context,
 	CustomerService customerService) : IRequestHandler<CreateCustomerCommand, ErrorOr<Created>>
 {
 	public async Task<ErrorOr<Created>> Handle(CreateCustomerCommand command, CancellationToken ct)
 	{
 		var request = command.Request;
 
-		if (request.Email != null && await customerRepo.ExistsByEmailAsync(request.Email, null, ct))
+		if (request.Email != null && await context.Customers.ExistsByEmailAsync(request.Email, null, ct))
 			return CustomerApplicationErrors.EmailNotUnique;
 
 		
@@ -26,3 +27,5 @@ public class CreateCustomerCommandHandler(
 
 	}
 }
+
+

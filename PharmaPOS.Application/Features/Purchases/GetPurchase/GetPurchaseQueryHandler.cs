@@ -1,37 +1,36 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.PurchaseAggregate;
 using PharmaPOS.Domain.SupplierAggregate;
+using PharmaPOS.Application.Features.Batches.Common;
+using PharmaPOS.Application.Persistence;
+using PharmaPOS.Application.Features.Medicines.Common;
 
 namespace PharmaPOS.Application.Features.Purchases.GetPurchase;
 
 public class GetPurchaseQueryHandler(
-	IPurchaseRepository purchaseRepo,
-	IBatchRepository batchRepo,
-	IMedicineRepository medicineRepo,
-	ISupplierRepository supplierRepo) : IRequestHandler<GetPurchaseQuery, ErrorOr<PurchaseResponse>>
+	ApplicationDbContext context) : IRequestHandler<GetPurchaseQuery, ErrorOr<PurchaseResponse>>
 {
 	public async Task<ErrorOr<PurchaseResponse>> Handle(GetPurchaseQuery query, CancellationToken ct)
 	{
-		var purchase = await purchaseRepo.GetByIdAsync(query.Id, ct);
+		var purchase = await context.Purchases.FindAsync([query.Id], ct);
 		if (purchase == null)
 			return CommonErrors<Purchase>.NotFound(query.Id);
 		
-		var supplier = await supplierRepo.GetByIdAsync(purchase.SupplierId, ct);
+		var supplier = await context.Suppliers.FindAsync([purchase.SupplierId], ct);
 		if(supplier == null)
 			return CommonErrors<Supplier>.NotFound(query.Id);
 		
-		var batches = await batchRepo.GetBatchesByPurchaseIdAsync(query.Id, ct);
+		var batches = await context.Batches.GetBatchesByPurchaseIdAsync(query.Id, ct);
 
 		var purchaseItems = batches.Adapt<List<PurchaseItemResponse>>(); 
 
 		var medicineIds = purchaseItems.Select(b => b.MedicineId).Distinct().ToList();
 
-		var medicineNames = await medicineRepo.GetMedicineNamesByIdsAsync(medicineIds, ct);
+		var medicineNames = await context.Medicines.GetMedicineNamesByIdsAsync(medicineIds, ct);
 
 		foreach (var purchaseItem in purchaseItems)
 		{
@@ -51,4 +50,9 @@ public class GetPurchaseQueryHandler(
 		return purchaseResponse;
 	}
 }
+
+
+
+
+
 

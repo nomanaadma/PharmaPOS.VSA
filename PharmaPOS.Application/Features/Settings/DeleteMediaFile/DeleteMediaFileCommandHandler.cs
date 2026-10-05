@@ -3,16 +3,16 @@ using MediatR;
 using PharmaPOS.Application.Features.Settings.Common;
 using PharmaPOS.Application.Interfaces;
 
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Settings.DeleteMediaFile;
 
 public class DeleteMediaFileCommandHandler(
-	IMediaRepository mediaRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	IFilePathProvider pathProvider) : IRequestHandler<DeleteMediaFileCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteMediaFileCommand command, CancellationToken ct)
 	{
-		var media = await mediaRepo.GetByIdAndFilenameAsync(command.Id, command.Name, ct);
+		var media = await context.Media.GetByIdAndFilenameAsync(command.Id, command.Name, ct);
 		if (media == null)
 			return
 				SettingsApplicationErrors.NotFound;
@@ -30,9 +30,11 @@ public class DeleteMediaFileCommandHandler(
 			}
 		}
 
-		mediaRepo.Remove(media);
-		await unitOfWork.SaveChangesAsync(ct);
+		context.Media.Remove(media);
+		await context.SaveChangesAsync(ct);
 
 		return Result.Deleted;
 	}
 }
+
+

@@ -8,19 +8,20 @@ using PharmaPOS.Domain.BatchAggregate;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.PurchaseAggregate;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Purchases.UpdatePurchase;
 
 public class UpdatePurchaseCommandHandler(
-	IPurchaseRepository purchaseRepo,
-	IBatchRepository batchRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<UpdatePurchaseCommandHandler> logger) : IRequestHandler<UpdatePurchaseCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdatePurchaseCommand command, CancellationToken ct)
 	{
 		var request = command.Request;
 
-		var existingPurchase = await purchaseRepo.GetByIdAsync(command.Id, ct);
+		var existingPurchase = await context.Purchases.FindAsync([command.Id], ct);
 
 		if (existingPurchase == null)
 			return CommonErrors<Purchase>.NotFound(command.Id);
@@ -41,7 +42,7 @@ public class UpdatePurchaseCommandHandler(
 
 		var submittedBatchIds = request.Items.Where(i => i.Id != 0).Select(i => i.Id).ToHashSet();
 
-		var existingBatches = await batchRepo.GetBatchesByPurchaseIdAsync(command.Id, ct);
+		var existingBatches = await context.Batches.GetBatchesByPurchaseIdAsync(command.Id, ct);
 		
 		var batchesToRemove = existingBatches.Where(b => !submittedBatchIds.Contains(b.Id)).ToList();
 		
@@ -52,7 +53,7 @@ public class UpdatePurchaseCommandHandler(
 				return PurchaseApplicationErrors.CannotDelete(batch.BatchName);
 		}
 		
-		batchRepo.RemoveRange(batchesToRemove);
+		context.Batches.RemoveRange(batchesToRemove);
 		
 		var batches = new List<Batch>();
 
@@ -97,13 +98,16 @@ public class UpdatePurchaseCommandHandler(
 
 		if (batches.Count != 0)
 		{
-			await batchRepo.AddRangeAsync(batches, ct);
+			await context.Batches.AddRangeAsync(batches, ct);
 		}
 
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Purchase {PurchaseId} updated with {BatchCount} batches", existingPurchase.Id, request.Items.Count);
 		return Result.Updated;
 	}
 }
+
+
+
 

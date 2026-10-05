@@ -6,16 +6,18 @@ using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.MedicineAggregate;
 
+using PharmaPOS.Application.Features.Medicines.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Features.Medicines.UpdateMedicine;
 
 public class UpdateMedicineCommandHandler(
-	IMedicineRepository medicineRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<UpdateMedicineCommandHandler> logger) : IRequestHandler<UpdateMedicineCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateMedicineCommand command, CancellationToken ct)
 	{
-		var medicine = await medicineRepo.GetByIdAsync(command.Id, ct);
+		var medicine = await context.Medicines.FindAsync([command.Id], ct);
 
 		if (medicine == null)
 			return CommonErrors<Medicine>.NotFound(command.Id);
@@ -26,11 +28,12 @@ public class UpdateMedicineCommandHandler(
 		if (updateResult.IsError)
 			return updateResult.Errors;
 
-		medicineRepo.Update(medicine);
-		await unitOfWork.SaveChangesAsync(ct);
+		context.Medicines.Update(medicine);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Medicine {MedicineId} '{Name}' updated", medicine.Id, medicine.Name);
 		return Result.Updated;
 	}
 }
+
 

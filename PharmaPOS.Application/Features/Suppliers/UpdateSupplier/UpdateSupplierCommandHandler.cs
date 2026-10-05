@@ -7,22 +7,22 @@ using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.SupplierAggregate;
 
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Suppliers.UpdateSupplier;
 
 public class UpdateSupplierCommandHandler(
-	ISupplierRepository supplierRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<UpdateSupplierCommandHandler> logger) : IRequestHandler<UpdateSupplierCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateSupplierCommand command, CancellationToken ct)
 	{
 		var request = command.Request;
 
-		var supplier = await supplierRepo.GetByIdAsync(command.Id, ct);
+		var supplier = await context.Suppliers.FindAsync([command.Id], ct);
 		if (supplier == null)
 			return CommonErrors<Supplier>.NotFound(command.Id);
 
-		if (await supplierRepo.ExistsByEmailAsync(request.Email, command.Id, ct))
+		if (await context.Suppliers.ExistsByEmailAsync(request.Email, command.Id, ct))
 			return SupplierApplicationErrors.EmailNotUnique;
 
 		var supplierFields = request.Adapt<SupplierFields>();
@@ -31,11 +31,13 @@ public class UpdateSupplierCommandHandler(
 		if (updateResult.IsError)
 			return updateResult.Errors;
 
-		supplierRepo.Update(supplier);
-		await unitOfWork.SaveChangesAsync(ct);
+		context.Suppliers.Update(supplier);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Supplier {SupplierId} updated", command.Id);
 		return Result.Updated;
 	}
 }
+
+
 

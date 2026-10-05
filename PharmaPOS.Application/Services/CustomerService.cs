@@ -5,11 +5,13 @@ using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Requests;
 using PharmaPOS.Domain.CustomerAggregate;
 
+using PharmaPOS.Application.Features.Customers.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Services;
 
 public class CustomerService(
-	ICustomerRepository customerRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<CustomerService> logger) : IApplicationService
 {
 	/// <summary>
@@ -21,7 +23,7 @@ public class CustomerService(
 		if (request.Id > 0)
 			return request.Id.Value;
 			
-		var existingCustomer = await customerRepo.FindByEmailOrPhoneAsync(request.Email, request.Mobile, ct);
+		var existingCustomer = await context.Customers.FindByEmailOrPhoneAsync(request.Email, request.Mobile, ct);
 		if (existingCustomer != null)
 			return existingCustomer.Id;
 		
@@ -37,8 +39,8 @@ public class CustomerService(
 			return customerResult.Errors;
 
 		var customer = customerResult.Value;
-		await customerRepo.AddAsync(customer, ct);
-		await unitOfWork.SaveChangesAsync(ct);
+		await context.Customers.AddAsync(customer, ct);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation(logMessage, customer.Id);
 		return customer.Id;

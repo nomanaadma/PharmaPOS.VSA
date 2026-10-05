@@ -2,16 +2,14 @@ using ErrorOr;
 using MediatR;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Helpers;
-using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.BatchAggregate;
 using PharmaPOS.Domain.PurchaseAggregate;
+using PharmaPOS.Application.Persistence;
 
 namespace PharmaPOS.Application.Features.Purchases.CreatePurchase;
 
 public class CreatePurchaseCommandHandler(
-	IPurchaseRepository purchaseRepo,
-	IBatchRepository batchRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<CreatePurchaseCommandHandler> logger) : IRequestHandler<CreatePurchaseCommand, ErrorOr<Created>>
 {
 	public async Task<ErrorOr<Created>> Handle(CreatePurchaseCommand command, CancellationToken ct)
@@ -34,12 +32,12 @@ public class CreatePurchaseCommandHandler(
 
 		var purchase = purchaseResult.Value;
 		
-		await using var transaction = await unitOfWork.BeginTransactionAsync(ct);
+		await using var transaction = await context.Database.BeginTransactionAsync(ct);
 		
 		try
 		{
-			await purchaseRepo.AddAsync(purchase, ct);
-			await unitOfWork.SaveChangesAsync(ct);
+			await context.Purchases.AddAsync(purchase, ct);
+			await context.SaveChangesAsync(ct);
 
 			var batches = new List<Batch>();
 
@@ -66,8 +64,8 @@ public class CreatePurchaseCommandHandler(
 				batches.Add(batchResult.Value);
 			}
 
-			await batchRepo.AddRangeAsync(batches, ct);
-			await unitOfWork.SaveChangesAsync(ct);
+			await context.Batches.AddRangeAsync(batches, ct);
+			await context.SaveChangesAsync(ct);
 			
 			await transaction.CommitAsync(ct);
 			
@@ -81,3 +79,6 @@ public class CreatePurchaseCommandHandler(
 		}
 	}
 }
+
+
+

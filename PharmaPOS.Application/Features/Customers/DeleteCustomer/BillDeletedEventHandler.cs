@@ -1,31 +1,31 @@
 using MediatR;
-using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.BillingAggregate.Events;
 using PharmaPOS.Shared.Enums;
+using PharmaPOS.Application.Persistence;
+using PharmaPOS.Application.Features.Billings.Common;
 
 namespace PharmaPOS.Application.Features.Customers.DeleteCustomer;
 
 public class BillDeletedEventHandler(
-    ICustomerRepository customerRepo,
-    IBillRepository billRepo,
-    IUnitOfWork unitOfWork
-) : INotificationHandler<BillDeletedEvent>
+    ApplicationDbContext context) : INotificationHandler<BillDeletedEvent>
 {
     public async Task Handle(BillDeletedEvent notification, CancellationToken ct)
     {
         
-        var customer = await customerRepo.GetByIdAsync(notification.CustomerId, ct);
+        var customer = await context.Customers.FindAsync([notification.CustomerId], ct);
         
         if (customer == null) return;
      
         if (customer.Gender != Gender.NotSpecified) return; 
         
-        var hasBills = await billRepo.HasBillsByCustomerAsync(notification.CustomerId, ct);
+        var hasBills = await context.Bills.HasBillsByCustomerAsync(notification.CustomerId, ct);
         
         if (hasBills) return; 
         
-        customerRepo.Remove(customer);
-        await unitOfWork.SaveChangesAsync(ct);
+        context.Customers.Remove(customer);
+        await context.SaveChangesAsync(ct);
         
     }
 }
+
+

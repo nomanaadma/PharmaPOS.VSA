@@ -6,32 +6,39 @@ using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
+using PharmaPOS.Application.Features.Billings.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Features.Medicines.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Features.Billings.GetBillForEdit;
 
 public class GetBillForEditQueryHandler(
-	IBillRepository billRepo,
-	IMedicineRepository medicineRepo,
-	IBatchRepository batchRepo) : IRequestHandler<GetBillForEditQuery, ErrorOr<BillEditResponse>>
+	ApplicationDbContext context) : IRequestHandler<GetBillForEditQuery, ErrorOr<BillEditResponse>>
 {
 	public async Task<ErrorOr<BillEditResponse>> Handle(GetBillForEditQuery query, CancellationToken ct)
 	{
-		var bill = await billRepo.GetBillWithItemsAsync(query.Id, ct);
+		var bill = await context.Bills.GetBillWithItemsAsync(query.Id, ct);
 
 		if (bill == null)
 			return CommonErrors<Bill>.NotFound(query.Id);
 
 		var medicineIds = bill.Items.Select(i => i.MedicineId).Distinct().ToList();
-		var medicineNames = await medicineRepo.GetMedicineNamesByIdsAsync(medicineIds, ct);
+		var medicineNames = await context.Medicines.GetMedicineNamesByIdsAsync(medicineIds, ct);
 		
 		var itemBatchIds = bill.Items.Select(i => i.BatchId).Distinct().ToList();
 
-		var activeBatches = await batchRepo.GetNonExpiredBatchesAsync(medicineIds, ct);
+		var activeBatches = await context.Batches.GetNonExpiredBatchesAsync(medicineIds, ct);
 
 		// Also include the item's own batch even if expired/inactive
 		var missingBatchIds = itemBatchIds.Except(activeBatches.Select(b => b.Id)).ToList();
 		if (missingBatchIds.Count > 0)
 		{
-			var extraBatches = (await batchRepo.GetBatchByIdsAsync(missingBatchIds, ct)).Values.ToList();
+			var extraBatches = (await context.Batches.GetBatchByIdsAsync(missingBatchIds, ct)).Values.ToList();
 			activeBatches.AddRange(extraBatches);
 		}
 
@@ -56,4 +63,8 @@ public class GetBillForEditQueryHandler(
 		return billEditResponse;
 	}
 }
+
+
+
+
 

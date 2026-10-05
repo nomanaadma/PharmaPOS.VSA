@@ -6,14 +6,17 @@ using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.CustomerAggregate;
 
+using PharmaPOS.Application.Features.Customers.Common;
+using PharmaPOS.Application.Persistence;
+using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Features.Customers.GetCustomer;
 
 public class GetCustomerQueryHandler(
-	ICustomerRepository customerRepo) : IRequestHandler<GetCustomerQuery, ErrorOr<CustomerResponse>>
+	ApplicationDbContext context) : IRequestHandler<GetCustomerQuery, ErrorOr<CustomerResponse>>
 {
 	public async Task<ErrorOr<CustomerResponse>> Handle(GetCustomerQuery query, CancellationToken ct)
 	{
-		var customer = await customerRepo.GetByIdAsync(query.Id, ct);
+		var customer = await context.Customers.FindAsync([query.Id], ct);
 		if (customer == null)
 			return CommonErrors<Customer>.NotFound(query.Id);
 				
@@ -22,4 +25,5 @@ public class GetCustomerQueryHandler(
 		return customerResponse;
 	}
 }
+
 

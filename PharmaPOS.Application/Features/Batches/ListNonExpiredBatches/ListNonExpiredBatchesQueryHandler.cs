@@ -2,13 +2,18 @@ using MediatR;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.BatchAggregate;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Batches.ListNonExpiredBatches;
 
 public class ListNonExpiredBatchesQueryHandler(
-	IBatchRepository batchRepo) : IRequestHandler<ListNonExpiredBatchesQuery, List<Batch>>
+	ApplicationDbContext context) : IRequestHandler<ListNonExpiredBatchesQuery, List<Batch>>
 {
 	public async Task<List<Batch>> Handle(ListNonExpiredBatchesQuery query, CancellationToken ct)
 	{
-		return await batchRepo.GetNonExpiredBatchesAsync(query.MedicineId, ct);
+		return await context.Batches.GetNonExpiredBatchesAsync(query.MedicineId, ct);
 	}
 }
+
+

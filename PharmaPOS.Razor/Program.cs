@@ -1,27 +1,19 @@
 using System.Globalization;
 using Mapster;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using PharmaPOS.Application;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Application.Persistence;
-using PharmaPOS.Infrastructure;
-using PharmaPOS.Infrastructure.Common.Persistence;
 using PharmaPOS.Razor.Mappers;
 using PharmaPOS.Razor.Middlewares;
 using PharmaPOS.Razor.Providers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("DefaultConnection"));
+builder.Services.AddPersistence(builder.Configuration.GetConnectionString("DefaultConnection"));
+builder.Services.AddApplication();
 
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
-
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-	.AddRoles<IdentityRole>()
-	.AddEntityFrameworkStores<ApplicationDbContext>()
-	.AddDefaultTokenProviders();
 
 builder.Services.AddRazorPages();
 
@@ -35,7 +27,6 @@ builder.Services.AddAuthorization(options =>
 	}
 });
 
-builder.Services.AddApplication();
 
 builder.Services.AddScoped<IFilePathProvider, FilePathProvider>();
 

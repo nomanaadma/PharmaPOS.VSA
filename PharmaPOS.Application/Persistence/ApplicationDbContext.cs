@@ -13,10 +13,14 @@ using PharmaPOS.Domain.PurchaseAggregate;
 using PharmaPOS.Domain.SettingAggregate;
 using PharmaPOS.Domain.SupplierAggregate;
 
+using System.Text.Json;
+using MediatR;
+
 namespace PharmaPOS.Application.Persistence;
 
 public class ApplicationDbContext(
-	DbContextOptions<ApplicationDbContext> options
+	DbContextOptions<ApplicationDbContext> options,
+	IPublisher publisher
 	) : IdentityDbContext(options)
 {
 	public DbSet<Setting> Settings { get; set; } = null!;
@@ -37,5 +41,45 @@ public class ApplicationDbContext(
 		base.OnModelCreating(builder);
 		builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 	}
-	
+
+	public override async Task<int> SaveChangesAsync(CancellationToken ct = default)
+	{
+		var domainEntities = ChangeTracker
+			.Entries<AggregateRoot>()
+			.Where(x => x.Entity.DomainEvents.Count != 0)
+			.ToList();
+
+		var domainEvents = domainEntities
+			.SelectMany(x => x.Entity.DomainEvents)
+			.ToList();
+
+		domainEntities.ForEach(entity => entity.Entity.ClearDomainEvents());
+
+		// Publish synchronous events directly before saving
+		foreach (var domainEvent in domainEvents.Where(e => e is not IAsyncDomainEvent))
+		{
+			await publisher.Publish(domainEvent, ct);
+		}
+		
+		// Serialize async events into OutboxMessages (saved in the same transaction)
+		var asyncEvents = domainEvents
+			.Where(e => e is IAsyncDomainEvent)
+			.ToList();
+		
+		foreach (var asyncEvent in asyncEvents)
+		{
+			var outboxMessage = new OutboxMessage
+			{
+				Id = Guid.NewGuid(),
+				Type = asyncEvent.GetType().AssemblyQualifiedName!,
+				Content = JsonSerializer.Serialize(asyncEvent, asyncEvent.GetType()),
+				OccurredOn = DateTime.UtcNow,
+			};
+			
+			OutboxMessages.Add(outboxMessage);
+		}
+		
+		// Save changes to the database (business data + outbox messages in one transaction)
+		return await base.SaveChangesAsync(ct);
+	}
 }

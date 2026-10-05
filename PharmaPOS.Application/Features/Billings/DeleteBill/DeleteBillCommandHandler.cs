@@ -6,24 +6,25 @@ using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
 
+using PharmaPOS.Application.Features.Batches.Common;
+
+using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Billings.DeleteBill;
 
 public class DeleteBillCommandHandler(
-	IBillRepository billRepo,
-	IBatchRepository batchRepo,
-	IUnitOfWork unitOfWork,
+	ApplicationDbContext context,
 	ILogger<DeleteBillCommandHandler> logger) : IRequestHandler<DeleteBillCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteBillCommand command, CancellationToken ct)
 	{
-		var bill = await billRepo.GetBillWithItemsAsync(command.Id, ct);
+		var bill = await context.Bills.GetBillWithItemsAsync(command.Id, ct);
 
 		if (bill == null)
 			return CommonErrors<Bill>.NotFound(command.Id);
 
 		// Pre-fetch all batches in a single query
 		var batchIds = bill.Items.Select(i => i.BatchId).Distinct().ToList();
-		var batches = await batchRepo.GetBatchByIdsAsync(batchIds, ct);
+		var batches = await context.Batches.GetBatchByIdsAsync(batchIds, ct);
 		 
 		// Revert sold quantities
 		foreach (var item in bill.Items)
@@ -37,11 +38,14 @@ public class DeleteBillCommandHandler(
 		}
 
 		bill.Delete();
-		billRepo.Remove(bill);
-		await unitOfWork.SaveChangesAsync(ct);
+		context.Bills.Remove(bill);
+		await context.SaveChangesAsync(ct);
 
 		logger.LogInformation("Bill {BillId} deleted, {ItemCount} items reverted", command.Id, bill.Items.Count);
 		return Result.Deleted;
 	}
 }
+
+
+
 
