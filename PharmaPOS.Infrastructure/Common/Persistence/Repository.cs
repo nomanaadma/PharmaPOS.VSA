@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Common.Interfaces;
+using PharmaPOS.Application.Persistence;
 
 namespace PharmaPOS.Infrastructure.Common.Persistence;
 

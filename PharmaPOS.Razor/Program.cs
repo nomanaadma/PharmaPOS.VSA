@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Localization;
 using PharmaPOS.Application;
 using PharmaPOS.Application.Common.Authorization;
 using PharmaPOS.Application.Common.Interfaces;
+using PharmaPOS.Application.Persistence;
 using PharmaPOS.Infrastructure;
 using PharmaPOS.Infrastructure.Common.Persistence;
 using PharmaPOS.Razor.Mappers;

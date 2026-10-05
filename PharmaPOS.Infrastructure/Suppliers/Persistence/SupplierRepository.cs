@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Common.Interfaces;
+using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.SupplierAggregate;
 using PharmaPOS.Infrastructure.Common.Persistence;

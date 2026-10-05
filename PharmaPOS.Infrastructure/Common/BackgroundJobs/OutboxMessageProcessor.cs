@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
+using PharmaPOS.Application.Persistence;
 using PharmaPOS.Infrastructure.Common.Persistence;
 
 namespace PharmaPOS.Infrastructure.Common.BackgroundJobs;
