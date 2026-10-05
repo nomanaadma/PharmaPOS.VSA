@@ -2,9 +2,9 @@ using Mapster;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Suppliers.Commands.UpdateSupplier;
-using PharmaPOS.Application.Suppliers.Queries.GetSupplier;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Suppliers.GetSupplier;
+using PharmaPOS.Application.Features.Suppliers.UpdateSupplier;
 using PharmaPOS.Contracts.Requests;
 using PharmaPOS.Razor.Models;
 

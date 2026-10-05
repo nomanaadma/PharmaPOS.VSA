@@ -1,0 +1,37 @@
+using ErrorOr;
+using MediatR;
+using Microsoft.Extensions.Logging;
+using PharmaPOS.Application.Features.Purchases.Common;
+using PharmaPOS.Application.Interfaces;
+using PharmaPOS.Domain.Common.Errors;
+using PharmaPOS.Domain.PurchaseAggregate;
+
+namespace PharmaPOS.Application.Features.Purchases.DeletePurchase;
+
+public class DeletePurchaseCommandHandler(
+	IPurchaseRepository purchaseRepo,
+	IBatchRepository batchRepo,
+	IUnitOfWork unitOfWork,
+	ILogger<DeletePurchaseCommandHandler> logger) : IRequestHandler<DeletePurchaseCommand, ErrorOr<Deleted>>
+{
+	public async Task<ErrorOr<Deleted>> Handle(DeletePurchaseCommand command, CancellationToken ct)
+	{
+		var purchase = await purchaseRepo.GetByIdAsync(command.Id, ct);
+
+		if (purchase == null)
+			return CommonErrors<Purchase>.NotFound(command.Id);
+		
+		var hasSoldBatches = await batchRepo.HasSoldBatchesAsync(command.Id, ct);
+
+		if (hasSoldBatches)
+			return PurchaseApplicationErrors.CannotDeleteSoldPurchase;
+		
+		await batchRepo.DeleteBatchesByPurchaseIdAsync(command.Id, ct);
+		
+		purchaseRepo.Remove(purchase);
+		await unitOfWork.SaveChangesAsync(ct);
+
+		logger.LogInformation("Purchase {PurchaseId} deleted", command.Id);
+		return Result.Deleted;
+	}
+}

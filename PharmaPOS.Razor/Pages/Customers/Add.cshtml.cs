@@ -2,8 +2,8 @@ using Mapster;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Customers.Commands.CreateCustomer;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Customers.CreateCustomer;
 using PharmaPOS.Contracts.Requests;
 using PharmaPOS.Razor.Models;
 

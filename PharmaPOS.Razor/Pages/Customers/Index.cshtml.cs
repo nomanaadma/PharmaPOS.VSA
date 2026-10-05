@@ -1,9 +1,9 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Customers.Commands.DeleteCustomer;
-using PharmaPOS.Application.Customers.Queries.ListCustomers;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Customers.DeleteCustomer;
+using PharmaPOS.Application.Features.Customers.ListCustomers;
 using PharmaPOS.Contracts.Responses;
 
 namespace PharmaPOS.Razor.Pages.Customers;

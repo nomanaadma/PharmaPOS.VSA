@@ -1,4 +1,4 @@
-﻿using PharmaPOS.Application.Common.Interfaces;
+﻿using PharmaPOS.Application.Interfaces;
 
 namespace PharmaPOS.Razor.Providers;
 

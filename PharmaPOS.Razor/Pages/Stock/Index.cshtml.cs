@@ -1,10 +1,10 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Stock.Commands.DeleteStock;
-using PharmaPOS.Application.Stock.Commands.UpdateStock;
-using PharmaPOS.Application.Stock.Queries.ListStock;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Stock.DeleteStock;
+using PharmaPOS.Application.Features.Stock.ListStock;
+using PharmaPOS.Application.Features.Stock.UpdateStock;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Razor.Mappers;
 using PharmaPOS.Razor.Models;

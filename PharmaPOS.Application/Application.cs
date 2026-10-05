@@ -2,8 +2,8 @@ using System.Reflection;
 using Mapster;
 using Microsoft.Extensions.DependencyInjection;
 using FluentValidation;
-using PharmaPOS.Application.Common.Behaviors;
-using PharmaPOS.Application.Common.Services;
+using PharmaPOS.Application.Behaviors;
+using PharmaPOS.Application.Services;
 
 namespace PharmaPOS.Application;
 

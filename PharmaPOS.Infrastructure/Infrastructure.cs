@@ -1,7 +1,7 @@
 using System.Reflection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using PharmaPOS.Application.Common.Interfaces;
+using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Infrastructure.Common.BackgroundJobs;
 using PharmaPOS.Infrastructure.Common.Persistence;

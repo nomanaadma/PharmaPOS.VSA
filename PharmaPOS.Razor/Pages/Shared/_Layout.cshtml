@@ -1,5 +1,5 @@
-@using PharmaPOS.Application.Common.Authorization
-@using PharmaPOS.Application.Settings.Queries.GetSettings
+@using PharmaPOS.Application.Authorization
+@using PharmaPOS.Application.Features.Settings.GetSettings
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
 @{
 	var siteInfo = await Mediator.Send(new GetSettingsQuery());

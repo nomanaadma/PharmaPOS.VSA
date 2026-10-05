@@ -2,10 +2,10 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Common.Helpers;
-using PharmaPOS.Application.Common.Interfaces;
-using PharmaPOS.Application.Settings.Queries.ListMedia;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Settings.ListMedia;
+using PharmaPOS.Application.Helpers;
+using PharmaPOS.Application.Interfaces;
 
 namespace PharmaPOS.Razor.Pages.Media;
 

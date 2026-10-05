@@ -1,8 +1,8 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Purchases.Commands.DeletePurchase;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Purchases.DeletePurchase;
 
 namespace PharmaPOS.Razor.Pages.Purchase;
 

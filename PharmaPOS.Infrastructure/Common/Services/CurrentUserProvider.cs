@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
-using PharmaPOS.Application.Common.Interfaces;
+using PharmaPOS.Application.Interfaces;
 
 namespace PharmaPOS.Infrastructure.Common.Services;
 

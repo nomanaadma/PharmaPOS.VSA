@@ -1,8 +1,8 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Reports.Queries.GetIncomeExpenseReport;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Reports.GetIncomeExpenseReport;
 using PharmaPOS.Contracts.Requests;
 using PharmaPOS.Contracts.Responses;
 

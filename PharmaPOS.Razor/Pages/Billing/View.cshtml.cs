@@ -1,10 +1,10 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Billings.Queries.GetBill;
-using PharmaPOS.Application.Common.Authorization;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Billings.GetBill;
+using PharmaPOS.Application.Features.Settings.GetSettings;
 using PharmaPOS.Contracts.Responses;
-using PharmaPOS.Application.Settings.Queries.GetSettings;
 
 namespace PharmaPOS.Razor.Pages.Billing;
 

@@ -1,6 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
-using PharmaPOS.Application.Common.Authorization;
+using PharmaPOS.Application.Authorization;
 
 namespace PharmaPOS.Infrastructure.Common.Persistence;
 

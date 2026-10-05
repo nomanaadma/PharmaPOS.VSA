@@ -2,8 +2,8 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Medicines.Queries.SearchMedicines;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Medicines.SearchMedicines;
 
 namespace PharmaPOS.Razor.Pages.Medicines;
 

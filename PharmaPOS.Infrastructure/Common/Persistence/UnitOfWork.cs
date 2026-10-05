@@ -1,8 +1,8 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore.Storage;
-using PharmaPOS.Application.Common.Interfaces;
 using PharmaPOS.Domain.Common;
 using MediatR;
+using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Application.Persistence;
 
 namespace PharmaPOS.Infrastructure.Common.Persistence;

@@ -1,9 +1,9 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using PharmaPOS.Application.Common.Authorization;
-using PharmaPOS.Application.Suppliers.Commands.DeleteSupplier;
-using PharmaPOS.Application.Suppliers.Queries.ListSuppliers;
+using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Suppliers.DeleteSupplier;
+using PharmaPOS.Application.Features.Suppliers.ListSuppliers;
 using PharmaPOS.Contracts.Responses;
 
 namespace PharmaPOS.Razor.Pages.Suppliers;
