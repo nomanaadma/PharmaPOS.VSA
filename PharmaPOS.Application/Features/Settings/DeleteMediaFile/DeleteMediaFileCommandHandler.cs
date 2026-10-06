@@ -1,5 +1,6 @@
 using ErrorOr;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.Settings.Common;
 using PharmaPOS.Application.Interfaces;
 
@@ -12,7 +13,7 @@ public class DeleteMediaFileCommandHandler(
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteMediaFileCommand command, CancellationToken ct)
 	{
-		var media = await context.Media.GetByIdAndFilenameAsync(command.Id, command.Name, ct);
+		var media = await context.Media.FirstOrDefaultAsync(m => m.Id == command.Id && m.Filename == command.Name, ct);
 		if (media == null)
 			return
 				SettingsApplicationErrors.NotFound;
@@ -36,5 +37,6 @@ public class DeleteMediaFileCommandHandler(
 		return Result.Deleted;
 	}
 }
+
 
 

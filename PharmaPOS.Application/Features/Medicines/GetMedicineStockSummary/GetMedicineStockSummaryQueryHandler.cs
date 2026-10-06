@@ -1,15 +1,13 @@
 using Mapster;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Extensions;
-using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
-
 using PharmaPOS.Application.Features.Batches.Common;
-
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Application.Features.Medicines.Common;
-using PharmaPOS.Application.Persistence;
-using Microsoft.EntityFrameworkCore;
+
 namespace PharmaPOS.Application.Features.Medicines.GetMedicineStockSummary;
 
 public class GetMedicineStockSummaryQueryHandler(
@@ -20,7 +18,12 @@ public class GetMedicineStockSummaryQueryHandler(
 		var today = DateTime.UtcNow.Date;
 		var currentMonthStr = new DateTime(today.Year, today.Month, 1).ExpiryFormat();
 
-		var batchesQuery = await context.Batches.GetActiveBatchesAsync(query.MedicineId, ct);
+		var batchesQuery = await context.Batches
+			.Where(b => b.MedicineId == query.MedicineId)
+			.Where(b => b.Status == Status.Active)
+			.OrderBy(b => b.MedicineId)
+			.Include(batch => batch.Pricing)
+			.ToListAsync(ct);
 		
 		var batchesResponse = batchesQuery.Adapt<List<BatchResponse>>();
 		
@@ -42,6 +45,8 @@ public class GetMedicineStockSummaryQueryHandler(
 		return (liveBatches, badBatches);
 	}
 }
+
+
 
 
 

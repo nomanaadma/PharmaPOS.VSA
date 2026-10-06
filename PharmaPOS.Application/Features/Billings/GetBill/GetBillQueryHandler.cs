@@ -1,6 +1,7 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.PaymentMethods.Common;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
@@ -28,7 +29,10 @@ public class GetBillQueryHandler(
 		var medicineIds = bill.Items.Select(b => b.MedicineId).Distinct().ToList();
 		var medicineNames = await context.Medicines.GetMedicineNamesByIdsAsync(medicineIds, ct);
 
-		var paymentMethodName = await context.PaymentMethods.GetMethodNameByIdAsync(bill.MethodId, ct);
+		var paymentMethodName = await context.PaymentMethods
+			.Where(pm => pm.Id == bill.MethodId)
+			.Select(pm => pm.Name)
+			.FirstOrDefaultAsync(ct) ?? "Unknown";
 		
 		var billResponse = bill.Adapt<BillResponse>();
 		
@@ -47,6 +51,7 @@ public class GetBillQueryHandler(
 		return billResponse;
 	}
 }
+
 
 
 

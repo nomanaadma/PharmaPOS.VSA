@@ -12,7 +12,7 @@ public class ListMediaQueryHandler(
 {
 	public async Task<List<Media>> Handle(ListMediaQuery query, CancellationToken ct)
 	{
-		return await context.Media.GetMediaListAsync(ct);
+		return await context.Media.OrderBy(m => m.CreatedDate).ToListAsync(ct);
 	}
 }
 

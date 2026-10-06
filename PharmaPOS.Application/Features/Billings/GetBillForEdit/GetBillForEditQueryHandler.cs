@@ -1,20 +1,17 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using PharmaPOS.Application.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Extensions;
+using PharmaPOS.Shared.Enums;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
-
 using PharmaPOS.Application.Features.Batches.Common;
-
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Application.Features.Billings.Common;
-using PharmaPOS.Application.Persistence;
-using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.Medicines.Common;
-using PharmaPOS.Application.Persistence;
-using Microsoft.EntityFrameworkCore;
+
 namespace PharmaPOS.Application.Features.Billings.GetBillForEdit;
 
 public class GetBillForEditQueryHandler(
@@ -32,7 +29,12 @@ public class GetBillForEditQueryHandler(
 		
 		var itemBatchIds = bill.Items.Select(i => i.BatchId).Distinct().ToList();
 
-		var activeBatches = await context.Batches.GetNonExpiredBatchesAsync(medicineIds, ct);
+		var currentMonth = DateTime.UtcNow.ExpiryFormat();
+		var activeBatches = await context.Batches
+			.Where(b => medicineIds.Contains(b.MedicineId))
+			.Where(b => string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonth) >= 0)
+			.Where(b => b.Status == Status.Active)
+			.ToListAsync(ct);
 
 		// Also include the item's own batch even if expired/inactive
 		var missingBatchIds = itemBatchIds.Except(activeBatches.Select(b => b.Id)).ToList();
@@ -63,6 +65,9 @@ public class GetBillForEditQueryHandler(
 		return billEditResponse;
 	}
 }
+
+
+
 
 
 

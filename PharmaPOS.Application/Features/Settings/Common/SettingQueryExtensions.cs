@@ -9,9 +9,6 @@ public static class SettingQueryExtensions
 	{
 		return await query.FirstOrDefaultAsync(ct);
 	}
-
-	public static async Task<Setting?> GetSettingsAsync(this IQueryable<Setting> query, CancellationToken ct = default)
-	{
-		return await query.AsNoTracking().OrderBy(s => s.Id).FirstOrDefaultAsync(ct);
-	}
+	
 }
+

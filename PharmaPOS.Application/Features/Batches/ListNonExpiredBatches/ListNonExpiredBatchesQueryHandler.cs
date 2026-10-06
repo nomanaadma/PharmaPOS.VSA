@@ -1,4 +1,7 @@
 using MediatR;
+using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Extensions;
+using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.BatchAggregate;
 
@@ -12,8 +15,18 @@ public class ListNonExpiredBatchesQueryHandler(
 {
 	public async Task<List<Batch>> Handle(ListNonExpiredBatchesQuery query, CancellationToken ct)
 	{
-		return await context.Batches.GetNonExpiredBatchesAsync(query.MedicineId, ct);
+		var currentMonth = DateTime.UtcNow.ExpiryFormat();
+		return await context.Batches
+			.Where(b => b.MedicineId == query.MedicineId)
+			.Where(b => string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonth) >= 0)
+			.Where(b => (b.Pricing.Qty - b.Sold) > 0)
+			.Where(b => b.Status == Status.Active)
+			.OrderBy(b => b.Expiry)
+			.ToListAsync(ct);
 	}
 }
+
+
+
 
 

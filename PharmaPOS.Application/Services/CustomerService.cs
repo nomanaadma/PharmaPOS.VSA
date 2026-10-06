@@ -23,7 +23,14 @@ public class CustomerService(
 		if (request.Id > 0)
 			return request.Id.Value;
 			
-		var existingCustomer = await context.Customers.FindByEmailOrPhoneAsync(request.Email, request.Mobile, ct);
+		Customer? existingCustomer = null;
+		if (!string.IsNullOrWhiteSpace(request.Email) || !string.IsNullOrWhiteSpace(request.Mobile))
+		{
+			existingCustomer = await context.Customers
+				.FirstOrDefaultAsync(c => 
+					(!string.IsNullOrWhiteSpace(request.Email) && c.Email == request.Email) || 
+					(!string.IsNullOrWhiteSpace(request.Mobile) && c.Mobile == request.Mobile), ct);
+		}
 		if (existingCustomer != null)
 			return existingCustomer.Id;
 		

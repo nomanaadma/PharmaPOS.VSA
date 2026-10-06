@@ -1,5 +1,6 @@
 using ErrorOr;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Purchases.Common;
 using PharmaPOS.Application.Interfaces;
@@ -22,12 +23,15 @@ public class DeletePurchaseCommandHandler(
 		if (purchase == null)
 			return CommonErrors<Purchase>.NotFound(command.Id);
 		
-		var hasSoldBatches = await context.Batches.HasSoldBatchesAsync(command.Id, ct);
+		var hasSoldBatches = await context.Batches
+			.AnyAsync(b => b.PurchaseId == command.Id && b.Sold > 0, ct);
 
 		if (hasSoldBatches)
 			return PurchaseApplicationErrors.CannotDeleteSoldPurchase;
 		
-		await context.Batches.DeleteBatchesByPurchaseIdAsync(command.Id, ct);
+		await context.Batches
+			.Where(b => b.PurchaseId == command.Id)
+			.ExecuteDeleteAsync(ct);
 		
 		context.Purchases.Remove(purchase);
 		await context.SaveChangesAsync(ct);
@@ -36,6 +40,7 @@ public class DeletePurchaseCommandHandler(
 		return Result.Deleted;
 	}
 }
+
 
 
 

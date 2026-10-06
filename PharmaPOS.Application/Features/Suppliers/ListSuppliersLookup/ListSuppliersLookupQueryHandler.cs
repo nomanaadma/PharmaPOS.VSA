@@ -12,7 +12,11 @@ public class ListSuppliersLookupQueryHandler(
 {
 	public async Task<IEnumerable<LookupItem>> Handle(ListSuppliersLookupQuery query, CancellationToken ct)
 	{
-		return await context.Suppliers.GetLookupListAsync(ct);
+		return await context.Suppliers
+			.OrderBy(s => s.Name)
+			.Select(s => new LookupItem(s.Id.ToString(), s.Name))
+			.ToListAsync(ct);
 	}
 }
+
 

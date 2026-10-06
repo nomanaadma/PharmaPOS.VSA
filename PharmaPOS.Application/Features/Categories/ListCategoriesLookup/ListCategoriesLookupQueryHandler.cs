@@ -11,6 +11,9 @@ public class ListCategoriesLookupQueryHandler(
 {
 	public async Task<IEnumerable<LookupItem>> Handle(ListCategoriesLookupQuery query, CancellationToken ct)
 	{
-		return await context.Categories.GetLookupListAsync(ct);
+		return await context.Categories
+			.OrderBy(c => c.Name)
+			.Select(c => new LookupItem(c.Id.ToString(), c.Name))
+			.ToListAsync(ct);
 	}
 }

@@ -1,4 +1,7 @@
 using MediatR;
+using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Extensions;
+using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
 
@@ -15,13 +18,43 @@ public class ListStockQueryHandler(
 {
 	public async Task<List<BatchResponse>> Handle(ListStockQuery query, CancellationToken ct)
 	{
-		var batches = await context.Batches.GetActiveBatchesAsync(query.Type, ct);
+		var q = context.Batches.Where(b => b.Status == Status.Active);
+
+		var filter = query.Type ?? "live";
+
+		var today = DateTime.UtcNow.Date;
+		var currentMonthDate = new DateTime(today.Year, today.Month, 1);
+		var currentMonthStr = currentMonthDate.ExpiryFormat();
+
+		q = filter switch
+		{
+			"expired" => q.Where(b => 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthStr) < 0),
+			"willexpirein1" => q.Where(b => 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthDate.AddMonths(1).ExpiryFormat()) <= 0 && 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthStr) >= 0),
+			"willexpirein2" => q.Where(b => 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthDate.AddMonths(2).ExpiryFormat()) <= 0 && 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthStr) >= 0),
+			"willexpirein3" => q.Where(b => 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthDate.AddMonths(3).ExpiryFormat()) < 0 && 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthStr) > 0),
+			"willexpirein6" => q.Where(b => 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthDate.AddMonths(6).ExpiryFormat()) < 0 && 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthStr) > 0),
+			_ => q.Where(b => 
+				string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonthStr) >= 0)
+		};
+
+		var batches = await q.OrderBy(b => b.MedicineId).ToListAsync(ct);
 		var batchIds = batches.Select(b => b.Id).ToList();
 		
 		var medicineIds = batches.Select(b => b.MedicineId).Distinct().ToList();
 		var medicineNames = await context.Medicines.GetMedicineNamesByIdsAsync(medicineIds, ct);
 		
-		var billItems = await context.BillItems.GetBillItemsForBatchesAsync(batchIds, ct);	
+		var billItems = await context.BillItems
+			.Where(bi => batchIds.Contains(bi.BatchId))
+			.ToListAsync(ct);	
 		
 		return batches.Select(b =>
 		{
@@ -70,5 +103,8 @@ public class ListStockQueryHandler(
 		}).ToList();
 	}
 }
+
+
+
 
 

@@ -13,7 +13,11 @@ public class ListRecentBillsQueryHandler(
 {
 	public async Task<List<CustomerBillsResponse>> Handle(ListRecentBillsQuery query, CancellationToken ct)
 	{
-		var bills = await context.Bills.GetRecentBillsAsync(query.CustomerId, query.Email, ct);
+		var bills = await context.Bills
+			.Where(b => b.CustomerId == query.CustomerId || (query.Email != null && b.Email == query.Email))
+			.OrderByDescending(b => b.Date)
+			.Take(20)
+			.ToListAsync(ct);
 		var billsResponse = bills.Adapt<List<CustomerBillsResponse>>();
 		return billsResponse;
 	}

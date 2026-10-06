@@ -1,5 +1,6 @@
 using ErrorOr;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Suppliers.Common;
 using PharmaPOS.Domain.Common.Errors;
@@ -19,7 +20,7 @@ public class DeleteSupplierCommandHandler(
 		if (supplier == null)
 			return CommonErrors<Supplier>.NotFound(command.Id);
 
-		var hasPurchases = await context.Purchases.HasPurchasesBySupplierAsync(command.Id, ct);
+		var hasPurchases = await context.Purchases.AnyAsync(p => p.SupplierId == command.Id, ct);
 		if (hasPurchases)
 			return SupplierApplicationErrors.CannotDeleteWithPurchases;
 
@@ -30,6 +31,7 @@ public class DeleteSupplierCommandHandler(
 		return Result.Deleted;
 	}
 }
+
 
 
 

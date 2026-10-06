@@ -10,12 +10,4 @@ public static class SupplierQueryExtensions
 	{
 		return await query.AnyAsync(s => s.Email == email && (!excludeId.HasValue || s.Id != excludeId.Value), ct);
 	}
-
-	public static async Task<List<LookupItem>> GetLookupListAsync(this IQueryable<Supplier> query, CancellationToken ct = default)
-	{
-		return await query
-			.OrderBy(s => s.Name)
-			.Select(s => new LookupItem(s.Id.ToString(), s.Name))
-			.ToListAsync(ct);
-	}
 }

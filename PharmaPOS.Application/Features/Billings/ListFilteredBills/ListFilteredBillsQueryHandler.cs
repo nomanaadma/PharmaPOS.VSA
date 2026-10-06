@@ -5,6 +5,8 @@ using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Extensions;
+
 namespace PharmaPOS.Application.Features.Billings.ListFilteredBills;
 
 public class ListFilteredBillsQueryHandler(
@@ -12,7 +14,18 @@ public class ListFilteredBillsQueryHandler(
 {
 	public async Task<DataTableResponse<BillingListResponse>> Handle(ListFilteredBillsQuery query, CancellationToken ct)
 	{
-		return await context.Bills.GetFilteredBillsAsync(query.Request, query.Columns, ct);
+		var mappedQuery = context.Bills.Select(b => new BillingListResponse {
+			Id = b.Id,
+			Date = b.Date,
+			SubTotal = b.SubTotal,
+			Tax = b.Tax,
+			Discount = b.Discount,
+			Amount = b.Amount,
+			Note = b.Note,
+			Name = b.Name
+		}).AsQueryable();
+		
+		return await mappedQuery.ToDataTableAsync(query.Request, query.Columns, ct);
 	}
 }
 

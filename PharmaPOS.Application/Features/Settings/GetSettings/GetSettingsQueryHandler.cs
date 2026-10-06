@@ -1,5 +1,6 @@
 using Mapster;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.SettingAggregate;
@@ -15,7 +16,7 @@ public class GetSettingsQueryHandler(
 {
 	public async Task<SettingResponse> Handle(GetSettingsQuery query, CancellationToken ct)
 	{
-		var settings = await context.Settings.GetSettingsAsync(ct);
+		var settings = await context.Settings.AsNoTracking().OrderBy(s => s.Id).FirstOrDefaultAsync(ct);
 	
 		// 1. If records are not found, create a new Setting and Address object with default values
 		if (settings == null)
@@ -58,3 +59,4 @@ public class GetSettingsQueryHandler(
 		return settingResponse;
 	}
 }
+

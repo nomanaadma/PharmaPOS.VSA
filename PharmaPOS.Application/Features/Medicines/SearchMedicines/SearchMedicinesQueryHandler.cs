@@ -1,4 +1,5 @@
 using MediatR;
+using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Application.Interfaces;
 
 using PharmaPOS.Application.Features.Medicines.Common;
@@ -11,7 +12,17 @@ public class SearchMedicinesQueryHandler(
 {
 	public async Task<object> Handle(SearchMedicinesQuery query, CancellationToken ct)
 	{
-		return await context.Medicines.SearchMedicinesAsync(query.Term, 10, ct);
+		return await context.Medicines
+			.Where(m => EF.Functions.ILike(m.Name, $"%{query.Term}%"))
+			.Take(10)
+			.Select(m => new MedicineSearchResult
+			(
+				m.Id,
+				m.Name,
+				m.Generic
+			))
+			.ToListAsync(ct);
 	}
 }
+
 

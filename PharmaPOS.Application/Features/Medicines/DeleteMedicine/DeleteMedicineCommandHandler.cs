@@ -1,5 +1,6 @@
 using ErrorOr;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Medicines.Common;
 using PharmaPOS.Application.Interfaces;
@@ -22,7 +23,7 @@ public class DeleteMedicineCommandHandler(
 		if (medicine == null)
 			return CommonErrors<Medicine>.NotFound(command.Id);
 
-		var hasBatches = await context.Batches.HasBatchesByMedicineAsync(command.Id, ct);
+		var hasBatches = await context.Batches.AnyAsync(b => b.MedicineId == command.Id, ct);
 		if (hasBatches)
 			return MedicineApplicationErrors.CannotDeleteWithBatches;
 
@@ -33,6 +34,7 @@ public class DeleteMedicineCommandHandler(
 		return Result.Deleted;
 	}
 }
+
 
 
 

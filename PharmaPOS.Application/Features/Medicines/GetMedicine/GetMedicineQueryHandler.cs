@@ -1,12 +1,12 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.CategoryAggregate;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.MedicineAggregate;
-using PharmaPOS.Application.Features.Categories.Common;
 
 namespace PharmaPOS.Application.Features.Medicines.GetMedicine;
 
@@ -21,7 +21,10 @@ public class GetMedicineQueryHandler(
 			return CommonErrors<Medicine>.NotFound(query.Id);
 		}
 		
-		var categoryName = await context.Categories.GetNameByIdAsync(medicine.CategoryId, ct);
+		var categoryName = await context.Categories
+			.Where(c => c.Id == medicine.CategoryId)
+			.Select(c => c.Name)
+			.FirstOrDefaultAsync(ct);
 			
 		if (categoryName == null)
 		{

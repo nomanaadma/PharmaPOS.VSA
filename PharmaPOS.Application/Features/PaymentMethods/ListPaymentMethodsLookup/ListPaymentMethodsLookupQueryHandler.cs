@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.PaymentMethods.Common;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Contracts.Responses;
@@ -10,6 +11,10 @@ public class ListPaymentMethodsLookupQueryHandler(
 {
 	public async Task<IEnumerable<LookupItem>> Handle(ListPaymentMethodsLookupQuery query, CancellationToken ct)
 	{
-		return await context.PaymentMethods.GetActiveLookupListAsync(ct);
+		return await context.PaymentMethods
+			.Where(pm => pm.Status == PharmaPOS.Shared.Enums.Status.Active)
+			.Select(pm => new LookupItem(pm.Id.ToString(), pm.Name))
+			.ToListAsync(ct);
 	}
 }
+
