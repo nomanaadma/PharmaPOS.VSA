@@ -1,5 +1,5 @@
 using PharmaPOS.Application.Common.Dtos;
-using PharmaPOS.Shared.Enums;
+using PharmaPOS.Domain.Common.Enums;
 
 namespace PharmaPOS.Application.Features.Billings.Common;
 

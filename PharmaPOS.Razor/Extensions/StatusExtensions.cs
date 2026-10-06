@@ -1,5 +1,5 @@
 
-using PharmaPOS.Shared.Enums;
+using PharmaPOS.Domain.Common.Enums;
 
 namespace PharmaPOS.Razor.Extensions;
 

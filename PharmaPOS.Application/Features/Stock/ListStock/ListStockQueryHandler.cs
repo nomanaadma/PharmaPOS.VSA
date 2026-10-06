@@ -1,7 +1,6 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Extensions;
-using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Application.Features.Customers.Common;
 
@@ -9,6 +8,8 @@ using PharmaPOS.Application.Features.Customers.Common;
 using PharmaPOS.Application.Features.Batches.Common;
 
 using PharmaPOS.Application.Persistence;
+using PharmaPOS.Domain.Common.Enums;
+
 namespace PharmaPOS.Application.Features.Stock.ListStock;
 
 using PharmaPOS.Application.Features.Medicines.Common;

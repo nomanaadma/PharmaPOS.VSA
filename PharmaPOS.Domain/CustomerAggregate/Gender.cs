@@ -1,4 +1,4 @@
-namespace PharmaPOS.Shared.Enums;
+namespace PharmaPOS.Domain.CustomerAggregate;
 
 public enum Gender
 {

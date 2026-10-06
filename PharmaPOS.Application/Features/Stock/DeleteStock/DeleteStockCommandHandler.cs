@@ -3,11 +3,11 @@ using MediatR;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Stock.Common;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Shared.Enums;
-
 using PharmaPOS.Application.Features.Batches.Common;
 
 using PharmaPOS.Application.Persistence;
+using PharmaPOS.Domain.Common.Enums;
+
 namespace PharmaPOS.Application.Features.Stock.DeleteStock;
 
 public class DeleteStockCommandHandler(

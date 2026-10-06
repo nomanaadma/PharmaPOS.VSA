@@ -1,6 +1,6 @@
 using ErrorOr;
 using PharmaPOS.Domain.Common;
-using PharmaPOS.Shared.Enums;
+using PharmaPOS.Domain.Common.Enums;
 
 namespace PharmaPOS.Domain.CustomerAggregate;
 

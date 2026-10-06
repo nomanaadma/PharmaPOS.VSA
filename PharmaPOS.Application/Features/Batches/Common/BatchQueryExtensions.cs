@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Extensions;
 using PharmaPOS.Domain.BatchAggregate;
-using PharmaPOS.Shared.Enums;
 
 namespace PharmaPOS.Application.Features.Batches.Common;
 

@@ -1,8 +1,8 @@
 using MediatR;
 using PharmaPOS.Domain.BillingAggregate.Events;
-using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Application.Features.Billings.Common;
+using PharmaPOS.Domain.CustomerAggregate;
 
 namespace PharmaPOS.Application.Features.Customers.DeleteCustomer;
 

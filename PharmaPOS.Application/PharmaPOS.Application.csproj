@@ -27,7 +27,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\PharmaPOS.Contracts\PharmaPOS.Contracts.csproj"/>
         <ProjectReference Include="..\PharmaPOS.Domain\PharmaPOS.Domain.csproj"/>
     </ItemGroup>
 

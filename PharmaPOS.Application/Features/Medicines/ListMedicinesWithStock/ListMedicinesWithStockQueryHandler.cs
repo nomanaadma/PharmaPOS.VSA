@@ -6,6 +6,7 @@ using PharmaPOS.Application.Persistence;
 
 using PharmaPOS.Application.Features.Categories.Common;
 using PharmaPOS.Application.Features.Medicines.Common;
+using PharmaPOS.Domain.Common.Enums;
 
 namespace PharmaPOS.Application.Features.Medicines.ListMedicinesWithStock;
 
@@ -22,7 +23,7 @@ public class ListMedicinesWithStockQueryHandler(
 				medicine = m,
 				liveStock = context.Batches
 					.Where(b => b.MedicineId == m.Id)
-					.Where(b => b.Status == PharmaPOS.Shared.Enums.Status.Active && string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonth) >= 0)
+					.Where(b => b.Status == Status.Active && string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonth) >= 0)
 					.Sum(b => (decimal?)(b.Pricing.Qty - b.Sold)) ?? 0m
 			})
 			.ToListAsync(ct);

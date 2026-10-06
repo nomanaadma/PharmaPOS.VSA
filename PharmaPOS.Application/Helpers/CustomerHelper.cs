@@ -1,6 +1,7 @@
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Features.Customers.Common;
-using PharmaPOS.Shared.Enums;
+using PharmaPOS.Domain.Common.Enums;
+using PharmaPOS.Domain.CustomerAggregate;
 
 namespace PharmaPOS.Application.Helpers;
 

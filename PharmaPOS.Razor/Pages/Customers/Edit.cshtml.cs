@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Customers.Common;
 using PharmaPOS.Application.Features.Customers.GetCustomer;
 using PharmaPOS.Application.Features.Customers.UpdateCustomer;
 

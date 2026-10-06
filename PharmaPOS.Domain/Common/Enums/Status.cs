@@ -1,4 +1,4 @@
-namespace PharmaPOS.Shared.Enums;
+namespace PharmaPOS.Domain.Common.Enums;
 
 public enum Status
 {

@@ -2,7 +2,6 @@ using Microsoft.EntityFrameworkCore;
 
 
 using PharmaPOS.Domain.PaymentMethodAggregate;
-using PharmaPOS.Shared.Enums;
 
 namespace PharmaPOS.Application.Features.PaymentMethods.Common;
 

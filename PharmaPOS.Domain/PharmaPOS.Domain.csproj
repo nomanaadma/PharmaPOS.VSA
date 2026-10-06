@@ -15,8 +15,4 @@
       <Compile Remove="Common\IAggregateRoot.cs" />
     </ItemGroup>
 
-    <ItemGroup>
-      <ProjectReference Include="..\PharmaPOS.Shared\PharmaPOS.Shared.csproj" />
-    </ItemGroup>
-
 </Project>

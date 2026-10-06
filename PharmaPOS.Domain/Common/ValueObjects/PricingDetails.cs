@@ -1,6 +1,6 @@
 using ErrorOr;
+using PharmaPOS.Domain.Common.Enums;
 using PharmaPOS.Domain.Common.Errors;
-using PharmaPOS.Shared.Enums;
 
 namespace PharmaPOS.Domain.Common.ValueObjects;
 

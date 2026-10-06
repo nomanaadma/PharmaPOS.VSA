@@ -1,4 +1,5 @@
-using PharmaPOS.Shared.Enums;
+using PharmaPOS.Domain.Common.Enums;
+using PharmaPOS.Domain.CustomerAggregate;
 
 namespace PharmaPOS.Application.Features.Customers.Common;
 

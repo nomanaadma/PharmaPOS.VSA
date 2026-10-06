@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Persistence;
 
 using PharmaPOS.Application.Features.Reports.Common;
+using PharmaPOS.Domain.Common.Enums;
 
 
 namespace PharmaPOS.Application.Features.Reports.GetIncomeExpenseReport;
@@ -51,7 +52,7 @@ public class GetIncomeExpenseReportQueryHandler(
 		if (medicineId > 0)
 		{
 			purchaseAmount = await context.Batches
-				.Where(b => b.Status == PharmaPOS.Shared.Enums.Status.Active && b.MedicineId == medicineId)
+				.Where(b => b.Status == Status.Active && b.MedicineId == medicineId)
 				.SumAsync(b => b.Pricing.Qty > 0
 					? (decimal?)((b.Pricing.Price / b.Pricing.Qty) * b.Sold)
 					: 0m, ct) ?? 0m;

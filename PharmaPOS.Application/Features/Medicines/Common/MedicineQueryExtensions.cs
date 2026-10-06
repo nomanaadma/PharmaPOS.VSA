@@ -4,8 +4,6 @@ using PharmaPOS.Domain.MedicineAggregate;
 using PharmaPOS.Application.Persistence;
 
 
-using PharmaPOS.Shared.Enums;
-
 namespace PharmaPOS.Application.Features.Medicines.Common;
 
 public static class MedicineQueryExtensions

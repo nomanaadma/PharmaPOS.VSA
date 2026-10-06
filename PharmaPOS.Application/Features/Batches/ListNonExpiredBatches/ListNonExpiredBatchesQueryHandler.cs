@@ -1,13 +1,14 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Extensions;
-using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.BatchAggregate;
 
 using PharmaPOS.Application.Features.Batches.Common;
 
 using PharmaPOS.Application.Persistence;
+using PharmaPOS.Domain.Common.Enums;
+
 namespace PharmaPOS.Application.Features.Batches.ListNonExpiredBatches;
 
 public class ListNonExpiredBatchesQueryHandler(

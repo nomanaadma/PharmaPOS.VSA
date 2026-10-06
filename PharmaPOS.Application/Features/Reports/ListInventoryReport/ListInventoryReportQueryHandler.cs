@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Persistence;
 
 using PharmaPOS.Application.Features.Reports.Common;
+using PharmaPOS.Domain.Common.Enums;
 
 
 namespace PharmaPOS.Application.Features.Reports.ListInventoryReport;
@@ -35,7 +36,7 @@ public class ListInventoryReportQueryHandler(
 
 				context.Batches
 					.Where(b => b.MedicineId == m.Id)
-					.Where(b => b.Status == PharmaPOS.Shared.Enums.Status.Active &&
+					.Where(b => b.Status == Status.Active &&
 					            string.Compare(b.Expiry.Substring(3, 4) + b.Expiry.Substring(0, 2), currentMonth) >= 0)
 					.Sum(b => (decimal?)(b.Pricing.Qty - b.Sold)) ?? 0
 			))
