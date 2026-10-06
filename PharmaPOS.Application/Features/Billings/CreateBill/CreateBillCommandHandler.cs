@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Helpers;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Application.Services;
+using PharmaPOS.Application.Features.Customers.GetOrCreateCustomer;
 using PharmaPOS.Domain.BillingAggregate;
 
 using PharmaPOS.Application.Features.Batches.Common;
@@ -14,7 +14,7 @@ namespace PharmaPOS.Application.Features.Billings.CreateBill;
 
 public class CreateBillCommandHandler(
 	ApplicationDbContext context,
-	CustomerService customerService,
+	ISender sender,
 	ILogger<CreateBillCommandHandler> logger) : IRequestHandler<CreateBillCommand, ErrorOr<int>>
 {
 	public async Task<ErrorOr<int>> Handle(CreateBillCommand command, CancellationToken ct)
@@ -23,7 +23,7 @@ public class CreateBillCommandHandler(
 
 		var customerRequest = CustomerHelper.CreateCustomerRequest(request);
 		
-		var customerResult = await customerService.GetOrCreateCustomerAsync(customerRequest, ct); 
+		var customerResult = await sender.Send(new GetOrCreateCustomerCommand(customerRequest), ct); 
 		
 		if (customerResult.IsError)
 			return customerResult.Errors;
@@ -84,6 +84,7 @@ public class CreateBillCommandHandler(
 		return bill.Id;
 	}
 }
+
 
 
 

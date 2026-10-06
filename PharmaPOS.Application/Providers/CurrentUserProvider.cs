@@ -2,7 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using PharmaPOS.Application.Interfaces;
 
-namespace PharmaPOS.Application.Services;
+namespace PharmaPOS.Application.Providers;
 
 public class CurrentUserProvider(IHttpContextAccessor httpContextAccessor) : ICurrentUserProvider
 {
@@ -28,3 +28,4 @@ public class CurrentUserProvider(IHttpContextAccessor httpContextAccessor) : ICu
 		return new CurrentUser(id, permissions, roles);
 	}
 }
+

@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Helpers;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Application.Services;
+using PharmaPOS.Application.Features.Customers.GetOrCreateCustomer;
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
 
@@ -15,7 +15,7 @@ namespace PharmaPOS.Application.Features.Billings.UpdateBill;
 
 public class UpdateBillCommandHandler(
 	ApplicationDbContext context,
-	CustomerService customerService,
+	ISender sender,
 	ILogger<UpdateBillCommandHandler> logger) : IRequestHandler<UpdateBillCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateBillCommand command, CancellationToken ct)
@@ -32,7 +32,7 @@ public class UpdateBillCommandHandler(
 		{
 			var customerRequest = CustomerHelper.CreateCustomerRequest(request);
 			
-			var customerResult = await customerService.GetOrCreateCustomerAsync(customerRequest, ct);
+			var customerResult = await sender.Send(new GetOrCreateCustomerCommand(customerRequest), ct);
 			
 			if (customerResult.IsError)
 				return customerResult.Errors;
@@ -111,6 +111,7 @@ public class UpdateBillCommandHandler(
 		return Result.Updated;
 	}
 }
+
 
 
 

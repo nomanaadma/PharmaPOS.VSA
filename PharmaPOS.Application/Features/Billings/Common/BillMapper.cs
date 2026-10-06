@@ -3,7 +3,7 @@ using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Domain.BatchAggregate;
 using PharmaPOS.Domain.BillingAggregate;
 
-namespace PharmaPOS.Application.Mappers;
+namespace PharmaPOS.Application.Features.Billings.Common;
 
 public class BillMapper : IRegister
 {
