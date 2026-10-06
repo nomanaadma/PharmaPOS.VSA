@@ -1,5 +1,6 @@
 using FluentValidation;
-using PharmaPOS.Contracts.Requests;
+
+
 
 namespace PharmaPOS.Application.Features.Billings.Common;
 
@@ -47,3 +48,6 @@ public class BillingRequestValidator : AbstractValidator<BillingRequest>
         });
     }
 }
+
+
+

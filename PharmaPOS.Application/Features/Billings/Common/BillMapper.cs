@@ -1,5 +1,6 @@
-﻿using Mapster;
-using PharmaPOS.Contracts.Responses;
+using Mapster;
+
+
 using PharmaPOS.Domain.BatchAggregate;
 using PharmaPOS.Domain.BillingAggregate;
 
@@ -33,3 +34,5 @@ public class BillMapper : IRegister
 	}
 	
 }
+
+

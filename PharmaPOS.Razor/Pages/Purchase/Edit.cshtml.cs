@@ -3,10 +3,12 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Purchases.Common;
 using PharmaPOS.Application.Features.Purchases.GetPurchase;
 using PharmaPOS.Application.Features.Purchases.UpdatePurchase;
 using PharmaPOS.Application.Features.Suppliers.ListSuppliersLookup;
-using PharmaPOS.Contracts.Requests;
+
+
 using PharmaPOS.Razor.Extensions;
 using PharmaPOS.Razor.Models;
 using PharmaPOS.Razor.Mappers;
@@ -61,3 +63,6 @@ public class EditModel(ISender sender) : BasePageModel
         return RedirectToPage("/Purchase/Index");
     }
 }
+
+
+

@@ -1,5 +1,7 @@
 using FluentValidation;
-using PharmaPOS.Contracts.Requests;
+
+using PharmaPOS.Application.Features.PaymentMethods.Common;
+
 
 namespace PharmaPOS.Application.Features.PaymentMethods.Common;
 
@@ -15,3 +17,7 @@ public PaymentMethodRequestValidator()
             .IsInEnum().WithMessage("Invalid status value.");
     }
 }
+
+
+
+

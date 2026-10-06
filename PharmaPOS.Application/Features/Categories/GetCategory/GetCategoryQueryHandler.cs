@@ -2,7 +2,7 @@ using ErrorOr;
 using Mapster;
 using MediatR;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Categories.Common;
 using PharmaPOS.Domain.CategoryAggregate;
 using PharmaPOS.Domain.Common.Errors;
 
@@ -21,3 +21,4 @@ public class GetCategoryQueryHandler(
 		return categoryResponse;
 	}
 }
+

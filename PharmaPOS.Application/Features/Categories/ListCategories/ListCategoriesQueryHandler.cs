@@ -2,7 +2,7 @@ using Mapster;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Categories.Common;
 
 namespace PharmaPOS.Application.Features.Categories.ListCategories;
 
@@ -16,3 +16,4 @@ public class ListCategoriesQueryHandler(
 		return categoriesResponse;
 	}
 }
+

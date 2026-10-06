@@ -1,8 +1,10 @@
 using ErrorOr;
 using MediatR;
+using PharmaPOS.Application.Features.Settings.Common;
 using PharmaPOS.Application.Helpers;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Domain.MediaAggregate;
 using PharmaPOS.Application.Persistence;
 
@@ -37,5 +39,9 @@ public class UploadMediaFileCommandHandler(
 		return new MediaUploadResponse(media.Id, media.Filename, width, height);
 	}
 }
+
+
+
+
 
 

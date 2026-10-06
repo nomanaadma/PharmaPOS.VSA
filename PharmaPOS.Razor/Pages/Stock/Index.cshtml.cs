@@ -5,9 +5,7 @@ using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Stock.DeleteStock;
 using PharmaPOS.Application.Features.Stock.ListStock;
 using PharmaPOS.Application.Features.Stock.UpdateStock;
-using PharmaPOS.Contracts.Responses;
-using PharmaPOS.Razor.Mappers;
-using PharmaPOS.Razor.Models;
+using PharmaPOS.Application.Features.Batches.Common;
 
 namespace PharmaPOS.Razor.Pages.Stock;
 
@@ -84,3 +82,7 @@ public class IndexModel(ISender sender) : BasePageModel
         return Redirect(refererUrl);
     }
 }
+
+
+
+

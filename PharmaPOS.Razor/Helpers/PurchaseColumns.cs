@@ -1,7 +1,9 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Features.Purchases.Common;
 using PharmaPOS.Application.Helpers;
-using PharmaPOS.Contracts.Responses;
+
+
 
 namespace PharmaPOS.Razor.Helpers;
 
@@ -77,3 +79,6 @@ public static class PurchaseColumns
 		DefaultSort = mp => mp.Id
 	};
 }
+
+
+

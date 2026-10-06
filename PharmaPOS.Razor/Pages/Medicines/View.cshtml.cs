@@ -2,11 +2,10 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Batches.Common;
 using PharmaPOS.Application.Features.Medicines.GetMedicine;
 using PharmaPOS.Application.Features.Medicines.GetMedicineStockSummary;
-using PharmaPOS.Contracts.Responses;
-using PharmaPOS.Razor.Models;
-using PharmaPOS.Razor.Mappers;
+using PharmaPOS.Application.Features.Medicines.Common;
 
 namespace PharmaPOS.Razor.Pages.Medicines;
 
@@ -33,3 +32,8 @@ public class ViewModel(ISender sender) : BasePageModel
         return Page();
     }
 }
+
+
+
+
+

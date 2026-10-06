@@ -1,7 +1,8 @@
 using Mapster;
 using MediatR;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
+
+
 
 using PharmaPOS.Application.Features.Settings.Common;
 using PharmaPOS.Application.Persistence;
@@ -18,3 +19,6 @@ public class GetRawSettingsQueryHandler(
 		return settingResponse;
 	}
 }
+
+
+

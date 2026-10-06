@@ -3,13 +3,11 @@ using MediatR;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Helpers;
-using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Application.Features.Customers.GetOrCreateCustomer;
 using PharmaPOS.Domain.BillingAggregate;
-
 using PharmaPOS.Application.Features.Batches.Common;
-
 using PharmaPOS.Application.Persistence;
+
 namespace PharmaPOS.Application.Features.Billings.CreateBill;
 
 public class CreateBillCommandHandler(
@@ -84,6 +82,7 @@ public class CreateBillCommandHandler(
 		return bill.Id;
 	}
 }
+
 
 
 

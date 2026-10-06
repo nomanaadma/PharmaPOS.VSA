@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.PaymentMethods.CreatePaymentMethod;
-using PharmaPOS.Contracts.Requests;
+
+using PharmaPOS.Application.Features.PaymentMethods.Common;
+
 using PharmaPOS.Razor.Models;
 
 namespace PharmaPOS.Razor.Pages.PaymentMethods;
@@ -36,3 +38,7 @@ public class AddModel(ISender sender) : BasePageModel
         return RedirectToPage("/PaymentMethods/Index");
     }
 }
+
+
+
+

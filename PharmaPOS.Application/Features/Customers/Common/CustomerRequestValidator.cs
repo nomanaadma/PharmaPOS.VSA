@@ -1,5 +1,6 @@
 using FluentValidation;
-using PharmaPOS.Contracts.Requests;
+
+
 
 namespace PharmaPOS.Application.Features.Customers.Common;
 
@@ -31,3 +32,6 @@ public class CustomerRequestValidator : AbstractValidator<CustomerRequest>
             .IsInEnum().WithMessage("Invalid status value.");
     }
 }
+
+
+

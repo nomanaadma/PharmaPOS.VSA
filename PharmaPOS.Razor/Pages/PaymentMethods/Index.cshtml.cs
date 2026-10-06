@@ -4,7 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.PaymentMethods.DeletePaymentMethod;
 using PharmaPOS.Application.Features.PaymentMethods.ListPaymentMethods;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Features.PaymentMethods.Common;
+
 
 namespace PharmaPOS.Razor.Pages.PaymentMethods;
 
@@ -35,3 +37,7 @@ public class IndexModel(ISender sender) : BasePageModel
         return RedirectToPage();
     }
 }
+
+
+
+

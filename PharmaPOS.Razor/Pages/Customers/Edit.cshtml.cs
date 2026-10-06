@@ -5,7 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Customers.GetCustomer;
 using PharmaPOS.Application.Features.Customers.UpdateCustomer;
-using PharmaPOS.Contracts.Requests;
+
+
 using PharmaPOS.Razor.Models;
 using PharmaPOS.Razor.Mappers;
 
@@ -56,3 +57,6 @@ public class EditModel(ISender sender) : BasePageModel
         return RedirectToPage("/Customers/Index");
     }
 }
+
+
+

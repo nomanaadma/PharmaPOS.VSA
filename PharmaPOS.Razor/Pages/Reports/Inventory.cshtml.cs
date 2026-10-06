@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Reports.ListInventoryReport;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Features.Reports.Common;
+
 
 namespace PharmaPOS.Razor.Pages.Reports;
 
@@ -18,3 +20,7 @@ public class InventoryModel(ISender sender) : BasePageModel
         return Page();
     }
 }
+
+
+
+

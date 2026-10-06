@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Categories.ListCategoriesLookup;
+using PharmaPOS.Application.Features.Medicines.Common;
 using PharmaPOS.Application.Features.Medicines.CreateMedicine;
-using PharmaPOS.Contracts.Requests;
 using PharmaPOS.Razor.Extensions;
 using PharmaPOS.Razor.Models;
 
@@ -45,3 +45,7 @@ public class AddModel(ISender sender) : BasePageModel
         return RedirectToPage("/Medicines/Index");
     }
 }
+
+
+
+

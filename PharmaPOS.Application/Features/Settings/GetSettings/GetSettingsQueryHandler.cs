@@ -2,7 +2,8 @@ using Mapster;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Domain.SettingAggregate;
 
 using PharmaPOS.Application.Features.Settings.Common;
@@ -59,4 +60,7 @@ public class GetSettingsQueryHandler(
 		return settingResponse;
 	}
 }
+
+
+
 

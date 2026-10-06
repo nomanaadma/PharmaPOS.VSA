@@ -4,7 +4,8 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.PaymentMethods.Common;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Customers.Common;
+
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Application.Features.Batches.Common;
@@ -51,6 +52,8 @@ public class GetBillQueryHandler(
 		return billResponse;
 	}
 }
+
+
 
 
 

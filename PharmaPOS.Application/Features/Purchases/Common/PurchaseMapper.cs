@@ -1,5 +1,6 @@
-﻿using Mapster;
-using PharmaPOS.Contracts.Responses;
+using Mapster;
+
+
 using PharmaPOS.Domain.BatchAggregate;
 
 namespace PharmaPOS.Application.Features.Purchases.Common;
@@ -24,3 +25,5 @@ public class PurchaseMapper : IRegister
 		
 	}
 }
+
+

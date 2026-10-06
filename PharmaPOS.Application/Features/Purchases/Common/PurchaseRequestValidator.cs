@@ -1,5 +1,6 @@
 using FluentValidation;
-using PharmaPOS.Contracts.Requests;
+
+
 
 namespace PharmaPOS.Application.Features.Purchases.Common;
 
@@ -43,3 +44,6 @@ public class PurchaseRequestValidator : AbstractValidator<PurchaseRequest>
         });
     }
 }
+
+
+

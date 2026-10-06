@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Domain.PaymentMethodAggregate;
 using PharmaPOS.Shared.Enums;
 
@@ -13,3 +14,6 @@ public static class PaymentMethodQueryExtensions
         return await query.AnyAsync(p => p.Name == name && (!excludeId.HasValue || p.Id != excludeId.Value), ct);
     }
 }
+
+
+

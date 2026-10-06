@@ -2,7 +2,9 @@ using Mapster;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Features.PaymentMethods.Common;
+
 
 namespace PharmaPOS.Application.Features.PaymentMethods.ListPaymentMethods;
 
@@ -16,3 +18,7 @@ public class ListPaymentMethodsQueryHandler(
 		return methodsResponse;
 	}
 }
+
+
+
+

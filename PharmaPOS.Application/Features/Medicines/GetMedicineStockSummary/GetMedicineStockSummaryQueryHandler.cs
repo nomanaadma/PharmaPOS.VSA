@@ -3,7 +3,6 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Extensions;
-using PharmaPOS.Contracts.Responses;
 using PharmaPOS.Application.Features.Batches.Common;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Application.Features.Medicines.Common;
@@ -45,6 +44,9 @@ public class GetMedicineStockSummaryQueryHandler(
 		return (liveBatches, badBatches);
 	}
 }
+
+
+
 
 
 

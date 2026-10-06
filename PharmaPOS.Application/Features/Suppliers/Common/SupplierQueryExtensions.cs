@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Domain.SupplierAggregate;
 
 namespace PharmaPOS.Application.Features.Suppliers.Common;
@@ -11,3 +12,6 @@ public static class SupplierQueryExtensions
 		return await query.AnyAsync(s => s.Email == email && (!excludeId.HasValue || s.Id != excludeId.Value), ct);
 	}
 }
+
+
+

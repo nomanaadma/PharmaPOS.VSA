@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Categories.GetCategory;
 using PharmaPOS.Application.Features.Categories.UpdateCategory;
-using PharmaPOS.Contracts.Requests;
+using PharmaPOS.Application.Features.Categories.Common;
 using PharmaPOS.Razor.Models;
 using PharmaPOS.Razor.Mappers;
 
@@ -56,3 +56,4 @@ public class EditModel(ISender sender) : BasePageModel
         return RedirectToPage("/Categories/Index");
     }
 }
+

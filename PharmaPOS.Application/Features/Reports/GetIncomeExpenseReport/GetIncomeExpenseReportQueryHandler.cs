@@ -2,7 +2,9 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Features.Reports.Common;
+
 
 namespace PharmaPOS.Application.Features.Reports.GetIncomeExpenseReport;
 
@@ -94,5 +96,9 @@ public class GetIncomeExpenseReportQueryHandler(
 		);
 	}
 }
+
+
+
+
 
 

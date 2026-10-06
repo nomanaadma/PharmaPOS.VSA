@@ -1,5 +1,6 @@
 using MediatR;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Application.Interfaces;
 
 using PharmaPOS.Application.Features.Medicines.Common;
@@ -24,5 +25,8 @@ public class SearchMedicinesQueryHandler(
 			.ToListAsync(ct);
 	}
 }
+
+
+
 
 

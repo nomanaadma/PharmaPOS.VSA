@@ -4,7 +4,8 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Extensions;
 using PharmaPOS.Shared.Enums;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Customers.Common;
+
 using PharmaPOS.Domain.BillingAggregate;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Application.Features.Batches.Common;
@@ -65,6 +66,8 @@ public class GetBillForEditQueryHandler(
 		return billEditResponse;
 	}
 }
+
+
 
 
 

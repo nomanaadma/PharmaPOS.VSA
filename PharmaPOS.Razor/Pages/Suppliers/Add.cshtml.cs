@@ -3,8 +3,10 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Suppliers.Common;
 using PharmaPOS.Application.Features.Suppliers.CreateSupplier;
-using PharmaPOS.Contracts.Requests;
+
+
 using PharmaPOS.Razor.Models;
 
 namespace PharmaPOS.Razor.Pages.Suppliers;
@@ -37,3 +39,7 @@ public class AddModel(ISender sender) : BasePageModel
         return RedirectToPage("/Suppliers/Index");
     }
 }
+
+
+
+

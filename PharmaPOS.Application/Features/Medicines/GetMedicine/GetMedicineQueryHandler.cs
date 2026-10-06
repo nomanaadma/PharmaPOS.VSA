@@ -2,8 +2,10 @@ using ErrorOr;
 using Mapster;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Features.Medicines.Common;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Domain.CategoryAggregate;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.MedicineAggregate;
@@ -39,4 +41,8 @@ public class GetMedicineQueryHandler(
 		return response;
 	}
 }
+
+
+
+
 

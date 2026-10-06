@@ -1,6 +1,10 @@
 using MediatR;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Settings.Common;
 
 namespace PharmaPOS.Application.Features.Settings.GetRawSettings;
 
 public record GetRawSettingsQuery() : IRequest<SettingResponse?>;
+
+
+
+

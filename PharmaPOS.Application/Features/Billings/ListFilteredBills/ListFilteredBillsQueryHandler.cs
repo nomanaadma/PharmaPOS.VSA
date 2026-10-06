@@ -1,10 +1,13 @@
 using MediatR;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Customers.Common;
+using PharmaPOS.Application.Common.Models;
+
 
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Common.Dtos;
 using PharmaPOS.Application.Extensions;
 
 namespace PharmaPOS.Application.Features.Billings.ListFilteredBills;
@@ -28,4 +31,7 @@ public class ListFilteredBillsQueryHandler(
 		return await mappedQuery.ToDataTableAsync(query.Request, query.Columns, ct);
 	}
 }
+
+
+
 

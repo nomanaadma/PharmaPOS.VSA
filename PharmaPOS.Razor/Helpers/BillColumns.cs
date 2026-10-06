@@ -1,7 +1,9 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Helpers;
-using PharmaPOS.Contracts.Responses;
+
+
 
 namespace PharmaPOS.Razor.Helpers;
 
@@ -76,3 +78,6 @@ public static class BillColumns
 		DefaultSort = mb => mb.Id
 	};
 }
+
+
+

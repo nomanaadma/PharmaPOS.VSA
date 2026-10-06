@@ -3,7 +3,9 @@ using PharmaPOS.Application.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Features.Reports.Common;
+
 
 namespace PharmaPOS.Application.Features.Reports.ListInventoryReport;
 
@@ -47,5 +49,9 @@ public class ListInventoryReportQueryHandler(
 		return inventoryReport;
 	}
 }
+
+
+
+
 
 

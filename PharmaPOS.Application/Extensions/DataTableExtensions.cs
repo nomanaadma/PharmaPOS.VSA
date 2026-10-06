@@ -1,8 +1,7 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Common.Dtos;
 using PharmaPOS.Application.Helpers;
-using PharmaPOS.Contracts.Requests;
-using PharmaPOS.Contracts.Responses;
 
 namespace PharmaPOS.Application.Extensions;
 
@@ -297,3 +296,7 @@ public static class DataTableExtensions
 		return Expression.Lambda<Func<T, bool>>(combined, param);
 	}
 }
+
+
+
+

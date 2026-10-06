@@ -1,4 +1,4 @@
-﻿using PharmaPOS.Contracts.Requests;
+using PharmaPOS.Application.Common.Dtos;
 
 namespace PharmaPOS.Razor.Extensions;
 
@@ -45,3 +45,6 @@ public static class DataTableExtensions
 		return request;
 	}
 }
+
+
+

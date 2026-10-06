@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Categories.CreateCategory;
-using PharmaPOS.Contracts.Requests;
+using PharmaPOS.Application.Features.Categories.Common;
 using PharmaPOS.Razor.Models;
 
 namespace PharmaPOS.Razor.Pages.Categories;
@@ -36,3 +36,4 @@ public class AddModel(ISender sender) : BasePageModel
         return RedirectToPage("/Categories/Index");
     }
 }
+

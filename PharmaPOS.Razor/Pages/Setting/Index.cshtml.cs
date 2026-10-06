@@ -3,10 +3,12 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Settings.Common;
 using PharmaPOS.Application.Features.Settings.GetRawSettings;
 using PharmaPOS.Application.Features.Settings.GetSettings;
 using PharmaPOS.Application.Features.Settings.UpdateSettings;
-using PharmaPOS.Contracts.Requests;
+
+
 using PharmaPOS.Razor.Models;
 using PharmaPOS.Razor.Mappers;
 
@@ -51,3 +53,7 @@ public class IndexModel(ISender sender) : BasePageModel
         return RedirectToPage();
     }
 }
+
+
+
+

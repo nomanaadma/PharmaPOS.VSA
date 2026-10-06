@@ -2,7 +2,9 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.Categories.Common;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Common.Models;
+
 
 namespace PharmaPOS.Application.Features.Categories.ListCategoriesLookup;
 
@@ -17,3 +19,7 @@ public class ListCategoriesLookupQueryHandler(
 			.ToListAsync(ct);
 	}
 }
+
+
+
+

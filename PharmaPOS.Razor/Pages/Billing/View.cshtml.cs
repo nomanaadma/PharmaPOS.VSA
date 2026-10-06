@@ -2,9 +2,10 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Features.Billings.GetBill;
+using PharmaPOS.Application.Features.Settings.Common;
 using PharmaPOS.Application.Features.Settings.GetSettings;
-using PharmaPOS.Contracts.Responses;
 
 namespace PharmaPOS.Razor.Pages.Billing;
 
@@ -27,3 +28,7 @@ public class ViewModel(ISender sender) : BasePageModel
         return Page();
     }
 }
+
+
+
+

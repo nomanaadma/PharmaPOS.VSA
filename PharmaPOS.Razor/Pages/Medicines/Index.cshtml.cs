@@ -2,9 +2,11 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Medicines.Common;
 using PharmaPOS.Application.Features.Medicines.DeleteMedicine;
 using PharmaPOS.Application.Features.Medicines.ListMedicinesWithStock;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Razor.Models;
 using PharmaPOS.Razor.Mappers;
 
@@ -35,3 +37,7 @@ public class IndexModel(ISender sender) : BasePageModel
         return RedirectToPage();
     }
 }
+
+
+
+

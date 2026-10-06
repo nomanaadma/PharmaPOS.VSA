@@ -4,9 +4,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Categories.ListCategoriesLookup;
+using PharmaPOS.Application.Features.Medicines.Common;
 using PharmaPOS.Application.Features.Medicines.GetMedicine;
 using PharmaPOS.Application.Features.Medicines.UpdateMedicine;
-using PharmaPOS.Contracts.Requests;
+
+
 using PharmaPOS.Razor.Extensions;
 using PharmaPOS.Razor.Models;
 using PharmaPOS.Razor.Mappers;
@@ -68,3 +70,7 @@ public class EditModel(ISender sender) : BasePageModel
         return RedirectToPage("/Medicines/Index");
     }
 }
+
+
+
+

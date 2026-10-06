@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Common.Models;
+
 
 namespace PharmaPOS.Razor.Extensions;
 
@@ -14,3 +15,7 @@ public static class LookupExtensions
 		});
 	}
 }
+
+
+
+

@@ -1,5 +1,6 @@
 using FluentValidation;
-using PharmaPOS.Contracts.Requests;
+
+
 
 namespace PharmaPOS.Application.Features.Medicines.Common;
 
@@ -41,3 +42,7 @@ public class MedicineRequestValidator : AbstractValidator<MedicineRequest>
             .MaximumLength(255).WithMessage("Unit/Packing cannot exceed 255 characters.");
     }
 }
+
+
+
+

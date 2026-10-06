@@ -2,7 +2,8 @@ using Mapster;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Application.Features.Categories.Common;
 using PharmaPOS.Application.Features.Medicines.Common;
 
@@ -52,4 +53,7 @@ public class ListMedicinesWithStockQueryHandler(
 		return medicinesResponse;
 	}
 }
+
+
+
 

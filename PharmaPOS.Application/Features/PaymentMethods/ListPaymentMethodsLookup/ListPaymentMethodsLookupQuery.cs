@@ -1,6 +1,12 @@
 using MediatR;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Common.Models;
+
 
 namespace PharmaPOS.Application.Features.PaymentMethods.ListPaymentMethodsLookup;
 
 public record ListPaymentMethodsLookupQuery : IRequest<IEnumerable<LookupItem>>;
+
+
+
+

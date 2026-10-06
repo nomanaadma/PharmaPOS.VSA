@@ -2,7 +2,9 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.PaymentMethods.Common;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Common.Models;
+
 
 namespace PharmaPOS.Application.Features.PaymentMethods.ListPaymentMethodsLookup;
 
@@ -17,4 +19,8 @@ public class ListPaymentMethodsLookupQueryHandler(
 			.ToListAsync(ct);
 	}
 }
+
+
+
+
 

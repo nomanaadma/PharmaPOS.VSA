@@ -3,7 +3,8 @@ using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Extensions;
 using PharmaPOS.Shared.Enums;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Customers.Common;
+
 
 using PharmaPOS.Application.Features.Batches.Common;
 
@@ -103,6 +104,8 @@ public class ListStockQueryHandler(
 		}).ToList();
 	}
 }
+
+
 
 
 

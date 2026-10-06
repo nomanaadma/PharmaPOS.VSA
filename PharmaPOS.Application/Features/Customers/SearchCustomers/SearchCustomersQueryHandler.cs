@@ -1,6 +1,6 @@
 using MediatR;
-using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
+
+
 
 using PharmaPOS.Application.Features.Customers.Common;
 using PharmaPOS.Application.Persistence;
@@ -26,4 +26,6 @@ public class SearchCustomersQueryHandler(
 			.ToListAsync(ct);
 	}
 }
+
+
 

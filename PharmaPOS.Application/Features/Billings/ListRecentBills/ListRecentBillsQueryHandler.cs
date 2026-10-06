@@ -1,7 +1,8 @@
 using Mapster;
 using MediatR;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Customers.Common;
+
 
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Persistence;
@@ -22,4 +23,6 @@ public class ListRecentBillsQueryHandler(
 		return billsResponse;
 	}
 }
+
+
 

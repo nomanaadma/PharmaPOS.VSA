@@ -1,5 +1,7 @@
 using ErrorOr;
-using PharmaPOS.Contracts.Requests;
+using PharmaPOS.Application.Common.Dtos;
+
+
 using PharmaPOS.Domain.Common;
 using PharmaPOS.Domain.Common.ValueObjects;
 
@@ -24,3 +26,6 @@ public static class PricingHelper
 		
 	}
 }
+
+
+

@@ -1,4 +1,6 @@
-using PharmaPOS.Contracts.Responses;
+
+
+using PharmaPOS.Application.Features.Settings.Common;
 using PharmaPOS.Razor.Models;
 
 namespace PharmaPOS.Razor.Mappers;
@@ -26,3 +28,7 @@ public static class SettingMapper
     }
     
 }
+
+
+
+

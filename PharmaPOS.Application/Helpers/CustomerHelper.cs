@@ -1,4 +1,5 @@
-using PharmaPOS.Contracts.Requests;
+using PharmaPOS.Application.Features.Billings.Common;
+using PharmaPOS.Application.Features.Customers.Common;
 using PharmaPOS.Shared.Enums;
 
 namespace PharmaPOS.Application.Helpers;
@@ -27,3 +28,6 @@ public static class CustomerHelper
         );
     }
 }
+
+
+

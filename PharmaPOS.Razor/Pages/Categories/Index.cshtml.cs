@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
 using PharmaPOS.Application.Features.Categories.DeleteCategory;
 using PharmaPOS.Application.Features.Categories.ListCategories;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Categories.Common;
 
 namespace PharmaPOS.Razor.Pages.Categories;
 
@@ -35,3 +35,4 @@ public class IndexModel(ISender sender) : BasePageModel
         return RedirectToPage();
     }
 }
+

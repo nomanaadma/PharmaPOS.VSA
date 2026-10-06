@@ -1,8 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Extensions;
 using PharmaPOS.Application.Helpers;
-using PharmaPOS.Contracts.Requests;
-using PharmaPOS.Contracts.Responses;
+
+
+
 using PharmaPOS.Domain.BillingAggregate;
 
 namespace PharmaPOS.Application.Features.Billings.Common;
@@ -21,3 +22,6 @@ public static class BillQueryExtensions
 		return await query.AnyAsync(b => b.CustomerId == customerId, ct);
 	}
 }
+
+
+

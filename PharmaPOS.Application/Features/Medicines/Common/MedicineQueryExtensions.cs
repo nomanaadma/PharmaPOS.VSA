@@ -2,7 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Domain.MedicineAggregate;
 
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+
 using PharmaPOS.Shared.Enums;
 
 namespace PharmaPOS.Application.Features.Medicines.Common;
@@ -16,3 +17,6 @@ public static class MedicineQueryExtensions
 			.ToDictionaryAsync(m => m.Id, m => m.Name, ct);
 	}
 }
+
+
+

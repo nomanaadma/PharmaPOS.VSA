@@ -1,11 +1,15 @@
 using MediatR;
 using PharmaPOS.Application.Extensions;
 using PharmaPOS.Application.Interfaces;
-using PharmaPOS.Contracts.Responses;
 
-using PharmaPOS.Application.Features.Purchases.Common;
+using PharmaPOS.Application.Common.Models;
+
+
 using PharmaPOS.Application.Persistence;
 using Microsoft.EntityFrameworkCore;
+using PharmaPOS.Application.Common.Dtos;
+using PharmaPOS.Application.Features.Purchases.Common;
+
 namespace PharmaPOS.Application.Features.Purchases.ListFilteredPurchases;
 
 public class ListFilteredPurchasesQueryHandler(
@@ -30,5 +34,9 @@ public class ListFilteredPurchasesQueryHandler(
 		return await mappedQuery.ToDataTableAsync(query.Request, query.Columns, ct);
 	}
 }
+
+
+
+
 
 

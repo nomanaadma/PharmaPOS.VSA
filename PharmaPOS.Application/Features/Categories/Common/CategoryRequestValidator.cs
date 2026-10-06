@@ -1,5 +1,5 @@
 using FluentValidation;
-using PharmaPOS.Contracts.Requests;
+using PharmaPOS.Application.Features.Categories.Common;
 
 namespace PharmaPOS.Application.Features.Categories.Common;
 
@@ -12,3 +12,4 @@ public class CategoryRequestValidator : AbstractValidator<CategoryRequest>
             .MaximumLength(100).WithMessage("Category Name cannot exceed 100 characters.");
     }
 }
+

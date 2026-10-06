@@ -1,5 +1,5 @@
 using System.Text;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Purchases.Common;
 using PharmaPOS.Razor.Extensions;
 
 namespace PharmaPOS.Razor.Mappers;
@@ -88,3 +88,6 @@ public static class PurchaseMapper
     }
     
 }
+
+
+

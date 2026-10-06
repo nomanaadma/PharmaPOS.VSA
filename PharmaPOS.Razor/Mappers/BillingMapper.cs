@@ -1,6 +1,6 @@
 using System.Text;
 using Mapster;
-using PharmaPOS.Contracts.Responses;
+using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Razor.Extensions;
 using PharmaPOS.Razor.Models;
 
@@ -109,3 +109,6 @@ public static class BillingMapper
     
     
 }
+
+
+

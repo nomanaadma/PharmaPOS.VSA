@@ -1,5 +1,4 @@
 using FluentValidation;
-using PharmaPOS.Contracts.Requests;
 
 namespace PharmaPOS.Application.Features.Suppliers.Common;
 
@@ -24,3 +23,7 @@ public class SupplierRequestValidator : AbstractValidator<SupplierRequest>
             .MaximumLength(500).WithMessage("Address cannot exceed 500 characters.");
     }
 }
+
+
+
+

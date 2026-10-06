@@ -3,7 +3,8 @@ using Mapster;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Requests;
+
+
 using PharmaPOS.Domain.CustomerAggregate;
 
 namespace PharmaPOS.Application.Features.Customers.GetOrCreateCustomer;
@@ -42,3 +43,6 @@ public class GetOrCreateCustomerCommandHandler(ApplicationDbContext context) : I
 		return customer.Id;
 	}
 }
+
+
+

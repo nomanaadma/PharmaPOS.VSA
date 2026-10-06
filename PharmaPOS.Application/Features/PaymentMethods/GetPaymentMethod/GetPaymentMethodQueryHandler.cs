@@ -2,7 +2,9 @@ using ErrorOr;
 using Mapster;
 using MediatR;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Contracts.Responses;
+
+using PharmaPOS.Application.Features.PaymentMethods.Common;
+
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.PaymentMethodAggregate;
 
@@ -21,3 +23,7 @@ public class GetPaymentMethodQueryHandler(
 		return methodResponse;
 	}
 }
+
+
+
+

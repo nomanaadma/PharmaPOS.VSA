@@ -3,10 +3,12 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PharmaPOS.Application.Authorization;
+using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Features.Billings.GetBillForEdit;
 using PharmaPOS.Application.Features.Billings.UpdateBill;
 using PharmaPOS.Application.Features.PaymentMethods.ListPaymentMethodsLookup;
-using PharmaPOS.Contracts.Requests;
+
+
 using PharmaPOS.Razor.Extensions;
 using PharmaPOS.Razor.Models;
 
@@ -62,3 +64,6 @@ public class EditModel(ISender sender) : BasePageModel
         return RedirectToPage("/Billing/View", new { id });
     }
 }
+
+
+
