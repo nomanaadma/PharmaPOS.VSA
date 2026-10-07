@@ -32,7 +32,7 @@
 
 **PharmaPOS** is a full-featured pharmacy point-of-sale and inventory management web application. It streamlines pharmacy operations — from medicine inventory tracking and purchase management to customer billing, stock adjustment, and financial reporting — all within a clean, responsive dashboard interface. 
 
-Originally built in PHP, it has been **completely re-architected into a robust, enterprise-grade .NET 10 application** utilizing Clean Architecture, CQRS, and Domain-Driven Design principles.
+Originally built in PHP, it has been **completely re-architected into a robust, enterprise-grade .NET 10 application** utilizing Vertical Slice Architecture, CQRS, and Domain-Driven Design principles.
 
 ---
 
@@ -159,7 +159,7 @@ Originally built in PHP, it has been **completely re-architected into a robust, 
 | Technology | Purpose |
 |---|---|
 | **.NET 10 / C#** | Core server-side framework |
-| **Clean Architecture** | Separation of concerns (Domain, Application, Infrastructure, Presentation) |
+| **Vertical Slice Architecture** | Feature-based cohesion (Slices, Commands, Queries, MediatR, DTOs in one place) |
 | **CQRS (MediatR)** | Separation of Commands and Queries |
 | **Entity Framework Core** | ORM for PostgreSQL database interactions |
 | **PostgreSQL** | Relational database |
@@ -187,15 +187,12 @@ Originally built in PHP, it has been **completely re-architected into a robust, 
 
 ## 🏗️ Architecture & Project Structure
 
-The solution heavily follows **Clean Architecture** and **Domain-Driven Design (DDD)**:
+The solution heavily follows **Vertical Slice Architecture** and **Domain-Driven Design (DDD)**:
 
 ```
 PharmaPOS.slnx
 ├── PharmaPOS.Domain/        # Enterprise logic, Entities, Aggregates, Domain Events
-├── PharmaPOS.Contracts/     # DTOs, API Requests/Responses
-├── PharmaPOS.Shared/        # Enums, Constants, Shared Utilities
-├── PharmaPOS.Application/   # Use cases (CQRS), MediatR Handlers, Validators, Authorization Behaviors
-├── PharmaPOS.Infrastructure/# EF Core DbContext, Repositories, Background Jobs (OutboxProcessor)
+├── PharmaPOS.Application/   # Vertical Slices (Features, Commands, Queries, DTOs, Handlers, DbContext)
 └── PharmaPOS.Razor/         # Presentation Layer (Razor Pages, Program.cs, UI Assets, Middlewares)
 ```
 
@@ -251,7 +248,7 @@ cd PharmaPOS
 ```
 3. Apply Entity Framework Migrations to generate the schema:
 ```bash
-dotnet ef database update --project PharmaPOS.Infrastructure --startup-project PharmaPOS.Razor
+dotnet ef database update --project PharmaPOS.Application --startup-project PharmaPOS.Razor
 ```
 
 ### Step 3: Run the Application
