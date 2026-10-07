@@ -25,11 +25,12 @@ public class CreateSupplierCommandHandler(
 			return supplierResult.Errors;
 
 		var supplier = supplierResult.Value;
-		await context.Suppliers.AddAsync(supplier, ct);
+		context.Suppliers.Add(supplier);
 		await context.SaveChangesAsync(ct);
 		return Result.Created;
 	}
 }
+
 
 
 

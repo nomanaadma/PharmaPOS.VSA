@@ -1,8 +1,7 @@
 using System.Security.Claims;
-using Microsoft.AspNetCore.Http;
 using PharmaPOS.Application.Interfaces;
 
-namespace PharmaPOS.Application.Providers;
+namespace PharmaPOS.Razor.Providers;
 
 public class CurrentUserProvider(IHttpContextAccessor httpContextAccessor) : ICurrentUserProvider
 {

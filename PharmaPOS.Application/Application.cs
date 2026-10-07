@@ -6,10 +6,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.BackgroundJobs;
 using PharmaPOS.Application.Behaviors;
-using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Application.Metrics;
 using PharmaPOS.Application.Persistence;
-using PharmaPOS.Application.Providers;
 
 namespace PharmaPOS.Application;
 
@@ -31,8 +29,6 @@ public static class ApplicationServiceCollectionExtensions
 		});
 
 		services.AddScoped<DbInitializer>();
-		
-		services.AddScoped<ICurrentUserProvider, CurrentUserProvider>();
 		
 		services.AddHostedService<OutboxMessageProcessor>();
 		

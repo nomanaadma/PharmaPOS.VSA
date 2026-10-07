@@ -26,13 +26,14 @@ public class CreateCustomerCommandHandler(
 			return customerResult.Errors;
 
 		var customer = customerResult.Value;
-		await context.Customers.AddAsync(customer, ct);
+		context.Customers.Add(customer);
 		await context.SaveChangesAsync(ct);
 		
 		return Result.Created;
 
 	}
 }
+
 
 
 

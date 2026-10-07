@@ -73,11 +73,12 @@ public class CreateBillCommandHandler(
 				return soldResult.Errors;
 		}
 
-		await context.Bills.AddAsync(bill, ct);
+		context.Bills.Add(bill);
 		await context.SaveChangesAsync(ct);
 		return bill.Id;
 	}
 }
+
 
 
 

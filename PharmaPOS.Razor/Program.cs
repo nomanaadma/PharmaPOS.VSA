@@ -29,6 +29,7 @@ builder.Services.AddAuthorization(options =>
 
 
 builder.Services.AddScoped<IFilePathProvider, FilePathProvider>();
+builder.Services.AddScoped<ICurrentUserProvider, CurrentUserProvider>();
 
 var config = TypeAdapterConfig.GlobalSettings;
 BillingMapper.Register(config);

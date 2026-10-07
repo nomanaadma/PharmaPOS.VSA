@@ -96,7 +96,7 @@ public class UpdatePurchaseCommandHandler(
 
 		if (batches.Count != 0)
 		{
-			await context.Batches.AddRangeAsync(batches, ct);
+			context.Batches.AddRange(batches);
 		}
 
 		await context.SaveChangesAsync(ct);

@@ -25,7 +25,7 @@ public class UpdateSettingsCommandHandler(
 				return settingsResult.Errors;
 			}
 			settings = settingsResult.Value;
-			await context.Settings.AddAsync(settings, ct);
+			context.Settings.Add(settings);
 		}
 		else
 		{
@@ -43,3 +43,4 @@ public class UpdateSettingsCommandHandler(
 		return Result.Updated;
 	}
 }
+

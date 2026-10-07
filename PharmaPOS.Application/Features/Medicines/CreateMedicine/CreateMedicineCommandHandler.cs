@@ -21,10 +21,11 @@ public class CreateMedicineCommandHandler(
 			return medicineResult.Errors;
 
 		var medicine = medicineResult.Value;
-		await context.Medicines.AddAsync(medicine, ct);
+		context.Medicines.Add(medicine);
 		await context.SaveChangesAsync(ct);
 		return Result.Created;
 	}
 }
+
 
 

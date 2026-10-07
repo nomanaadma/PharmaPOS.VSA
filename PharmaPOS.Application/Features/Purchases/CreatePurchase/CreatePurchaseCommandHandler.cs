@@ -34,7 +34,7 @@ public class CreatePurchaseCommandHandler(
 		
 		try
 		{
-			await context.Purchases.AddAsync(purchase, ct);
+			context.Purchases.Add(purchase);
 			await context.SaveChangesAsync(ct);
 
 			var batches = new List<Batch>();
@@ -62,7 +62,7 @@ public class CreatePurchaseCommandHandler(
 				batches.Add(batchResult.Value);
 			}
 
-			await context.Batches.AddRangeAsync(batches, ct);
+			context.Batches.AddRange(batches);
 			await context.SaveChangesAsync(ct);
 			
 			await transaction.CommitAsync(ct);

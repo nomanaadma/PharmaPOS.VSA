@@ -31,7 +31,7 @@ public class UploadMediaFileCommandHandler(
 			return mediaResult.Errors;
 
 		var media = mediaResult.Value;
-		await context.Media.AddAsync(media, ct);
+		context.Media.Add(media);
 		await context.SaveChangesAsync(ct);
 
 		var (width, height) = ImageHelper.GetImageDimensions(filePath);
@@ -39,6 +39,7 @@ public class UploadMediaFileCommandHandler(
 		return new MediaUploadResponse(media.Id, media.Filename, width, height);
 	}
 }
+
 
 
 
