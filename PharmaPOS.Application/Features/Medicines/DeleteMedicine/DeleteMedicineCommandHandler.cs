@@ -1,7 +1,6 @@
 using ErrorOr;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Medicines.Common;
 using PharmaPOS.Domain.Common.Errors;
 using PharmaPOS.Domain.MedicineAggregate;
@@ -10,8 +9,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Medicines.DeleteMedicine;
 
 public class DeleteMedicineCommandHandler(
-	ApplicationDbContext context,
-	ILogger<DeleteMedicineCommandHandler> logger) : IRequestHandler<DeleteMedicineCommand, ErrorOr<Deleted>>
+	ApplicationDbContext context) : IRequestHandler<DeleteMedicineCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteMedicineCommand command, CancellationToken ct)
 	{
@@ -26,11 +24,10 @@ public class DeleteMedicineCommandHandler(
 
 		context.Medicines.Remove(medicine);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Medicine {MedicineId} deleted", command.Id);
 		return Result.Deleted;
 	}
 }
+
 
 
 

@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Helpers;
 using PharmaPOS.Application.Features.Customers.GetOrCreateCustomer;
@@ -12,8 +11,7 @@ namespace PharmaPOS.Application.Features.Billings.CreateBill;
 
 public class CreateBillCommandHandler(
 	ApplicationDbContext context,
-	ISender sender,
-	ILogger<CreateBillCommandHandler> logger) : IRequestHandler<CreateBillCommand, ErrorOr<int>>
+	ISender sender) : IRequestHandler<CreateBillCommand, ErrorOr<int>>
 {
 	public async Task<ErrorOr<int>> Handle(CreateBillCommand command, CancellationToken ct)
 	{
@@ -77,11 +75,10 @@ public class CreateBillCommandHandler(
 
 		await context.Bills.AddAsync(bill, ct);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Bill {BillId} created with {ItemCount} items", bill.Id, request.Items.Count);
 		return bill.Id;
 	}
 }
+
 
 
 

@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Purchases.Common;
 using PharmaPOS.Application.Helpers;
 using PharmaPOS.Application.Interfaces;
@@ -14,8 +13,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Purchases.UpdatePurchase;
 
 public class UpdatePurchaseCommandHandler(
-	ApplicationDbContext context,
-	ILogger<UpdatePurchaseCommandHandler> logger) : IRequestHandler<UpdatePurchaseCommand, ErrorOr<Updated>>
+	ApplicationDbContext context) : IRequestHandler<UpdatePurchaseCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdatePurchaseCommand command, CancellationToken ct)
 	{
@@ -102,11 +100,10 @@ public class UpdatePurchaseCommandHandler(
 		}
 
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Purchase {PurchaseId} updated with {BatchCount} batches", existingPurchase.Id, request.Items.Count);
 		return Result.Updated;
 	}
 }
+
 
 
 

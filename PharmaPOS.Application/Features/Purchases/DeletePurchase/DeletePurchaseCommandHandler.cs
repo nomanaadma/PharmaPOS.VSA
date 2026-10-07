@@ -1,7 +1,6 @@
 using ErrorOr;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Purchases.Common;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.Common.Errors;
@@ -13,8 +12,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Purchases.DeletePurchase;
 
 public class DeletePurchaseCommandHandler(
-	ApplicationDbContext context,
-	ILogger<DeletePurchaseCommandHandler> logger) : IRequestHandler<DeletePurchaseCommand, ErrorOr<Deleted>>
+	ApplicationDbContext context) : IRequestHandler<DeletePurchaseCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeletePurchaseCommand command, CancellationToken ct)
 	{
@@ -35,11 +33,10 @@ public class DeletePurchaseCommandHandler(
 		
 		context.Purchases.Remove(purchase);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Purchase {PurchaseId} deleted", command.Id);
 		return Result.Deleted;
 	}
 }
+
 
 
 

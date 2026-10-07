@@ -1,7 +1,6 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Suppliers.Common;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.SupplierAggregate;
@@ -10,8 +9,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Suppliers.CreateSupplier;
 
 public class CreateSupplierCommandHandler(
-	ApplicationDbContext context,
-	ILogger<CreateSupplierCommandHandler> logger) : IRequestHandler<CreateSupplierCommand, ErrorOr<Created>>
+	ApplicationDbContext context) : IRequestHandler<CreateSupplierCommand, ErrorOr<Created>>
 {
 	public async Task<ErrorOr<Created>> Handle(CreateSupplierCommand command, CancellationToken ct)
 	{
@@ -29,10 +27,9 @@ public class CreateSupplierCommandHandler(
 		var supplier = supplierResult.Value;
 		await context.Suppliers.AddAsync(supplier, ct);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Supplier {SupplierId} '{Name}' created", supplier.Id, supplier.Name);
 		return Result.Created;
 	}
 }
+
 
 

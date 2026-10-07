@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.Features.Categories.Common;
 using PharmaPOS.Application.Persistence;
@@ -10,8 +9,7 @@ using PharmaPOS.Domain.Common.Errors;
 namespace PharmaPOS.Application.Features.Categories.UpdateCategory;
 
 public class UpdateCategoryCommandHandler(
-	ApplicationDbContext context,
-	ILogger<UpdateCategoryCommandHandler> logger) : IRequestHandler<UpdateCategoryCommand, ErrorOr<Updated>>
+	ApplicationDbContext context) : IRequestHandler<UpdateCategoryCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateCategoryCommand command, CancellationToken ct)
 	{
@@ -30,8 +28,7 @@ public class UpdateCategoryCommandHandler(
 
 		context.Categories.Update(category);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Category {CategoryId} updated", command.Id);
 		return Result.Updated;
 	}
 }
+

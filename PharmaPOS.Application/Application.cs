@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using PharmaPOS.Application.BackgroundJobs;
 using PharmaPOS.Application.Behaviors;
 using PharmaPOS.Application.Interfaces;
+using PharmaPOS.Application.Metrics;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Application.Providers;
 
@@ -50,9 +51,13 @@ public static class ApplicationServiceCollectionExtensions
 		// Register MediatR handlers and Pipeline Behaviors
 		services.AddMediatR(cfg => {
 			cfg.RegisterServicesFromAssembly(assembly);
+			cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
 			cfg.AddOpenBehavior(typeof(AuthorizationBehavior<,>));
 			cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+			cfg.AddOpenBehavior(typeof(PerformanceMetricBehavior<,>));
 		});
+		
+		services.AddSingleton<PerformanceMetric>();
 
 		// Register FluentValidation validators
 		services.AddValidatorsFromAssembly(assembly);

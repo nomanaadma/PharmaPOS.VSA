@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Domain.CategoryAggregate;
 using PharmaPOS.Domain.Common.Errors;
@@ -8,8 +7,7 @@ using PharmaPOS.Domain.Common.Errors;
 namespace PharmaPOS.Application.Features.Categories.DeleteCategory;
 
 public class DeleteCategoryCommandHandler(
-	ApplicationDbContext context,
-	ILogger<DeleteCategoryCommandHandler> logger) : IRequestHandler<DeleteCategoryCommand, ErrorOr<Deleted>>
+	ApplicationDbContext context) : IRequestHandler<DeleteCategoryCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteCategoryCommand command, CancellationToken ct)
 	{
@@ -19,8 +17,7 @@ public class DeleteCategoryCommandHandler(
 
 		context.Categories.Remove(category);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Category {CategoryId} deleted", command.Id);
 		return Result.Deleted;
 	}
 }
+

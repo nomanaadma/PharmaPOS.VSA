@@ -1,7 +1,6 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Customers.Common;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.Common.Errors;
@@ -11,8 +10,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Customers.UpdateCustomer;
 
 public class UpdateCustomerCommandHandler(
-	ApplicationDbContext context,
-	ILogger<UpdateCustomerCommandHandler> logger) : IRequestHandler<UpdateCustomerCommand, ErrorOr<Updated>>
+	ApplicationDbContext context) : IRequestHandler<UpdateCustomerCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateCustomerCommand command, CancellationToken ct)
 	{
@@ -33,11 +31,10 @@ public class UpdateCustomerCommandHandler(
 
 		context.Customers.Update(customer);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Customer {CustomerId} updated", command.Id);
 		return Result.Updated;
 	}
 }
+
 
 
 

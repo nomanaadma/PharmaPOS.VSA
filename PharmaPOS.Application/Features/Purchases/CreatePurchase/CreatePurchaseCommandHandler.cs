@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Helpers;
 using PharmaPOS.Domain.BatchAggregate;
 using PharmaPOS.Domain.PurchaseAggregate;
@@ -9,8 +8,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Purchases.CreatePurchase;
 
 public class CreatePurchaseCommandHandler(
-	ApplicationDbContext context,
-	ILogger<CreatePurchaseCommandHandler> logger) : IRequestHandler<CreatePurchaseCommand, ErrorOr<Created>>
+	ApplicationDbContext context) : IRequestHandler<CreatePurchaseCommand, ErrorOr<Created>>
 {
 	public async Task<ErrorOr<Created>> Handle(CreatePurchaseCommand command, CancellationToken ct)
 	{
@@ -68,8 +66,6 @@ public class CreatePurchaseCommandHandler(
 			await context.SaveChangesAsync(ct);
 			
 			await transaction.CommitAsync(ct);
-			
-			logger.LogInformation("Purchase {PurchaseId} created with {BatchCount} batches", purchase.Id, request.Items.Count);
 			return Result.Created;
 		}
 		catch
@@ -79,6 +75,7 @@ public class CreatePurchaseCommandHandler(
 		}
 	}
 }
+
 
 
 

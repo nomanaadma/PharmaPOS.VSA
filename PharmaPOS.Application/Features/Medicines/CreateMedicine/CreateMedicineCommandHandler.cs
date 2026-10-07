@@ -1,7 +1,6 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.MedicineAggregate;
 
@@ -11,8 +10,7 @@ using Microsoft.EntityFrameworkCore;
 namespace PharmaPOS.Application.Features.Medicines.CreateMedicine;
 
 public class CreateMedicineCommandHandler(
-	ApplicationDbContext context,
-	ILogger<CreateMedicineCommandHandler> logger) : IRequestHandler<CreateMedicineCommand, ErrorOr<Created>>
+	ApplicationDbContext context) : IRequestHandler<CreateMedicineCommand, ErrorOr<Created>>
 {
 	public async Task<ErrorOr<Created>> Handle(CreateMedicineCommand command, CancellationToken ct)
 	{
@@ -25,9 +23,8 @@ public class CreateMedicineCommandHandler(
 		var medicine = medicineResult.Value;
 		await context.Medicines.AddAsync(medicine, ct);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Medicine {MedicineId} '{Name}' created", medicine.Id, medicine.Name);
 		return Result.Created;
 	}
 }
+
 

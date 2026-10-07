@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Helpers;
 using PharmaPOS.Application.Features.Customers.GetOrCreateCustomer;
@@ -13,8 +12,7 @@ namespace PharmaPOS.Application.Features.Billings.UpdateBill;
 
 public class UpdateBillCommandHandler(
 	ApplicationDbContext context,
-	ISender sender,
-	ILogger<UpdateBillCommandHandler> logger) : IRequestHandler<UpdateBillCommand, ErrorOr<Updated>>
+	ISender sender) : IRequestHandler<UpdateBillCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateBillCommand command, CancellationToken ct)
 	{
@@ -104,11 +102,10 @@ public class UpdateBillCommandHandler(
 		}
 
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Bill {BillId} updated with {ItemCount} items", bill.Id, request.Items.Count);
 		return Result.Updated;
 	}
 }
+
 
 
 

@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Stock.Common;
 using PharmaPOS.Application.Interfaces;
 
@@ -10,8 +9,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Stock.UpdateStock;
 
 public class UpdateStockCommandHandler(
-	ApplicationDbContext context,
-	ILogger<UpdateStockCommandHandler> logger) : IRequestHandler<UpdateStockCommand, ErrorOr<Updated>>
+	ApplicationDbContext context) : IRequestHandler<UpdateStockCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdateStockCommand command, CancellationToken ct)
 	{
@@ -28,10 +26,9 @@ public class UpdateStockCommandHandler(
 			return soldResult.Errors;
 		
 		await context.SaveChangesAsync(ct);
-		
-		logger.LogInformation("Stock {BatchId} for Medicine {MedicineId} updated to available: {Available}", command.Id, command.MedicineId, command.Available);
 		return Result.Updated;
 	}
 }
+
 
 

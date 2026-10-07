@@ -1,7 +1,6 @@
 using ErrorOr;
 using Mapster;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.PaymentMethods.Common;
 using PharmaPOS.Application.Persistence;
 using PharmaPOS.Domain.Common.Errors;
@@ -10,8 +9,7 @@ using PharmaPOS.Domain.PaymentMethodAggregate;
 namespace PharmaPOS.Application.Features.PaymentMethods.UpdatePaymentMethod;
 
 public class UpdatePaymentMethodCommandHandler(
-	ApplicationDbContext context,
-	ILogger<UpdatePaymentMethodCommandHandler> logger) : IRequestHandler<UpdatePaymentMethodCommand, ErrorOr<Updated>>
+	ApplicationDbContext context) : IRequestHandler<UpdatePaymentMethodCommand, ErrorOr<Updated>>
 {
 	public async Task<ErrorOr<Updated>> Handle(UpdatePaymentMethodCommand command, CancellationToken ct)
 	{
@@ -32,8 +30,7 @@ public class UpdatePaymentMethodCommandHandler(
 
 		context.PaymentMethods.Update(method);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Payment method {MethodId} updated", command.Id);
 		return Result.Updated;
 	}
 }
+

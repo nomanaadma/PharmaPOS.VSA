@@ -1,6 +1,5 @@
 using ErrorOr;
 using MediatR;
-using Microsoft.Extensions.Logging;
 using PharmaPOS.Application.Features.Billings.Common;
 using PharmaPOS.Application.Interfaces;
 using PharmaPOS.Domain.BillingAggregate;
@@ -12,8 +11,7 @@ using PharmaPOS.Application.Persistence;
 namespace PharmaPOS.Application.Features.Billings.DeleteBill;
 
 public class DeleteBillCommandHandler(
-	ApplicationDbContext context,
-	ILogger<DeleteBillCommandHandler> logger) : IRequestHandler<DeleteBillCommand, ErrorOr<Deleted>>
+	ApplicationDbContext context) : IRequestHandler<DeleteBillCommand, ErrorOr<Deleted>>
 {
 	public async Task<ErrorOr<Deleted>> Handle(DeleteBillCommand command, CancellationToken ct)
 	{
@@ -40,11 +38,10 @@ public class DeleteBillCommandHandler(
 		bill.Delete();
 		context.Bills.Remove(bill);
 		await context.SaveChangesAsync(ct);
-
-		logger.LogInformation("Bill {BillId} deleted, {ItemCount} items reverted", command.Id, bill.Items.Count);
 		return Result.Deleted;
 	}
 }
+
 
 
 
