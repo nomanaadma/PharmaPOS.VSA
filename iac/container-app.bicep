@@ -11,6 +11,9 @@ param image string
 @description('Name of the container registry in the same resource group')
 param acrName string
 
+@description('Resource ID of the user-assigned identity used to pull from ACR')
+param identityId string
+
 @description('Database connection string')
 @secure()
 param dbConnectionString string
@@ -25,15 +28,17 @@ resource app 'Microsoft.App/containerApps@2026-07-01' = {
   name: name
   location: location
   tags: tags
+  identity: {
+    type: 'UserAssigned'
+    userAssignedIdentities: {
+      '${identityId}': {}
+    }
+  }
   properties: {
     managedEnvironmentId: environmentId
     configuration: {
       activeRevisionsMode: 'Single'
       secrets: [
-        {
-          name: 'acr-password'
-          value: acr.listCredentials().passwords[0].value
-        }
         {
           name: 'db-connection'
           value: dbConnectionString
@@ -42,8 +47,7 @@ resource app 'Microsoft.App/containerApps@2026-07-01' = {
       registries: [
         {
           server: acr.properties.loginServer
-          username: acr.listCredentials().username
-          passwordSecretRef: 'acr-password'
+          identity: identityId
         }
       ]
       ingress: {

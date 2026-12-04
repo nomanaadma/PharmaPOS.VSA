@@ -47,6 +47,22 @@ module acr 'acr.bicep' = {
   }
 }
 
+
+// ---------- Managed Identity ---------------------------
+
+
+module appIdentity 'app-identity.bicep' = {
+  name: 'identity-${envId}'
+  scope: rg
+  params: {
+    name: 'pvsa-razor-app-${envId}-id'
+    location: location
+    tags: commonTags
+    acrName: acr.outputs.name
+  }
+}
+
+
 // ---------- Log Analytics workspace ---------------------------
 
 module law 'log-analytics.bicep' = {
@@ -84,6 +100,7 @@ module app 'container-app.bicep' = {
     environmentId: appEnv.outputs.id
     image: containerImage
     acrName: registryName
+    identityId: appIdentity.outputs.id
     dbConnectionString: 'Host=${postgres.outputs.fqdn};Database=pharmapos-db;Username=psqladmino;Password=${sqlPass};Ssl Mode=Require'
   }
 }
