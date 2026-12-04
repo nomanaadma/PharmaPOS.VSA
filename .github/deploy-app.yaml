@@ -1,0 +1,66 @@
+﻿name: Build and Deploy APP to Azure
+
+# Controls when the action will run.
+on:
+  push:
+    paths-ignore:
+      - 'iac/**'
+      - '**.md'
+    branches:
+      - main
+
+concurrency:
+  group: pvsa-dev-deploy
+  cancel-in-progress: false
+  
+  
+# workflow of the pipeline    
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    outputs:
+      short_sha: ${{ steps.vars.outputs.short_sha }}
+    steps:
+      - name: Checkout repository
+        id: github
+        uses: actions/checkout@v4
+
+      - name: Configure Azure ACR
+        uses: azure/docker-login@v2
+        with:
+          login-server: ${{ vars.ACR_SERVER }}
+          username: ${{ secrets.ACR_USERNAME }}
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: SHA of the commit
+        id: vars
+        run: echo "short_sha=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push Docker image to ACR
+        env:
+          ACR_REGISTRY: ${{ vars.ACR_SERVER }}
+          IMAGE_TAG: ${{ steps.vars.outputs.short_sha }}
+        run: |
+          docker build -f PharmaPOS.Dockerfile -t $ACR_REGISTRY/pvsaapp:$IMAGE_TAG -t $ACR_REGISTRY/pvsaapp:latest .
+          docker push $ACR_REGISTRY/pvsaapp --all-tags
+  
+  
+  
+  
+  deploy-container-to-ACS:
+    runs-on: ubuntu-latest
+    needs: build-and-deploy
+    
+    steps:
+      - name: Login to Azure
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+          
+      - name: Update container app image
+        run: |
+          az config set extension.use_dynamic_install=yes_without_prompt
+          az containerapp update \
+            --name pca-razor-app-dev \
+            --resource-group pca-rg \
+            --image ${{ vars.ACR_SERVER }}/pvsaapp:${{ needs.build-and-push.outputs.short_sha }}
