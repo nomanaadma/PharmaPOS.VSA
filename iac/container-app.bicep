@@ -1,8 +1,3 @@
-// Container App  (from azure-container-apps.tf)
-//
-// Bicep owns the app's configuration (registry, secrets, env vars).
-// The app workflow only changes the image.
-
 param name string
 param location string
 param tags object

@@ -10,6 +10,9 @@ param srcKey string
 @secure()
 param sqlPass string
 
+@description('Container image for the app. Defaults to the quickstart image; no need to pass it.')
+param containerImage string = 'mcr.microsoft.com/k8se/quickstart:latest'
+
 @description('Azure region for all resources (Terraform used "East Asia")')
 param location string
 
@@ -79,7 +82,7 @@ module app 'container-app.bicep' = {
     location: location
     tags: commonTags
     environmentId: appEnv.outputs.id
-    image: 'mcr.microsoft.com/k8se/quickstart:latest'
+    image: containerImage
     acrName: registryName
     dbConnectionString: 'Host=${postgres.outputs.fqdn};Database=pharmapos-db;Username=psqladmino;Password=${sqlPass};Ssl Mode=Require'
   }
