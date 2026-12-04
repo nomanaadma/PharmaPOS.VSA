@@ -6,6 +6,7 @@ on:
       - 'iac/**'
     branches:
       - main
+  workflow_dispatch: # manual trigger
 
 jobs:
   bicep-deploy:

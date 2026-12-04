@@ -8,6 +8,7 @@ on:
       - '**.md'
     branches:
       - main
+  workflow_dispatch: # manual trigger
 
 concurrency:
   group: pvsa-dev-deploy
