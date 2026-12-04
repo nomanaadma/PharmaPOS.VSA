@@ -13,7 +13,7 @@ jobs:
     env:
       LOCATION: eastasia
       RESOURCE_GROUP: pvsa-rg
-      APP_NAME: pca-razor-app-dev
+      APP_NAME: pvsa-razor-app-dev
       SQL_PASS: ${{ secrets.VAR_DB_PASSWORD }}
 
     steps:

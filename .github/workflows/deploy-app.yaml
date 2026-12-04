@@ -61,6 +61,6 @@ jobs:
         run: |
           az config set extension.use_dynamic_install=yes_without_prompt
           az containerapp update \
-            --name pca-razor-app-dev \
-            --resource-group pca-rg \
+            --name pvsa-razor-app-dev \
+            --resource-group pvsa-rg \
             --image ${{ vars.ACR_SERVER }}/pvsaapp:${{ needs.build-and-push.outputs.short_sha }}
