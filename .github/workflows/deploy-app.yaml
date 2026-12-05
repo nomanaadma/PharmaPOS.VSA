@@ -40,7 +40,10 @@ jobs:
           ACR_REGISTRY: ${{ vars.ACR_SERVER }}
           IMAGE_TAG: ${{ steps.vars.outputs.short_sha }}
         run: |
-          docker build -f PharmaPOS.Dockerfile -t $ACR_REGISTRY/pvsaapp:$IMAGE_TAG -t $ACR_REGISTRY/pvsaapp:latest .
+          docker build --provenance=false --sbom=false --platform linux/amd64 \
+            -f PharmaPOS.Dockerfile \
+            -t $ACR_REGISTRY/pvsaapp:$IMAGE_TAG \
+            -t $ACR_REGISTRY/pvsaapp:latest .
           docker push $ACR_REGISTRY/pvsaapp --all-tags
   
   
